@@ -643,8 +643,8 @@ function computeVeggieDetail(foodName) {
     else cur = 1;
   }
 
-  const daySpan = Math.max(7, (new Date(dates[dates.length - 1]) - new Date(dates[0])) / 86400000 + 1);
-  const avgPerWeek = (dates.length / (daySpan / 7)).toFixed(1);
+  const uniqueWeeks = new Set(dates.map(d => getWeekStart(d))).size;
+  const avgPerWeek = uniqueWeeks > 0 ? (dates.length / uniqueWeeks).toFixed(1) : 0;
 
   return { first: dates[0], last: dates[dates.length - 1], total: dates.length, maxStreak, avgPerWeek };
 }
