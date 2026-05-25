@@ -36,18 +36,18 @@ function isAnimalFoodExcludedByDiet(name) {
 // Nutrient amounts are per listed portion (not per 100g).
 
 const ANIMAL_FOODS = [
-  { name: 'Eggs',           portion: '1 medium (60 g)',  nutrients: { b2: 0.27, vitd: 1.7, selenium: 15, zinc: 0.65, b12: 1.2, b5: 0.95, vita: 80, b6: 0.09 } },
-  { name: 'Chicken',        portion: '150 g breast',     nutrients: { b3: 17, b6: 1.3, b12: 0.4, selenium: 38, zinc: 1.5, b5: 1.5 } },
-  { name: 'Beef',           portion: '150 g',            nutrients: { b12: 2.0, zinc: 6.0, iron: 3.0, b3: 9.0, b6: 0.5, selenium: 30 } },
-  { name: 'Salmon',         portion: '150 g fillet',     nutrients: { vitd: 11,  b12: 4.2, b3: 12,  selenium: 43, b2: 0.5,  b6: 1.2, b5: 2.0 } },
-  { name: 'Tuna',           portion: '120 g (tin)',      nutrients: { b3: 13, b12: 2.7, selenium: 50, b6: 0.5, vitd: 3.8 } },
-  { name: 'Sardines',       portion: '90 g (tin)',        nutrients: { vitd: 4.8, b12: 3.5, calcium: 350, selenium: 30, b3: 5.4, b2: 0.22 } },
-  { name: 'Mackerel',       portion: '150 g fillet',     nutrients: { vitd: 6.3, b12: 5.4, selenium: 53, b2: 0.5, b3: 9.0, b6: 0.7 } },
-  { name: 'Chicken Liver',  portion: '75 g',             nutrients: { vita: 6400, b12: 18, b9: 600, b2: 1.3, iron: 7.5, zinc: 3.0, selenium: 35 } },
-  { name: 'Oysters',        portion: '6 medium (85 g)',  nutrients: { zinc: 39, b12: 16, selenium: 55, iron: 4.6, vitd: 3.2 } },
-  { name: 'Full-fat Yogurt',portion: '150 g',            nutrients: { calcium: 240, b12: 0.9, b2: 0.27, zinc: 0.9 } },
-  { name: 'Cheddar',        portion: '30 g',             nutrients: { calcium: 218, b12: 0.5, b2: 0.15, zinc: 0.9 } },
-  { name: 'Milk',           portion: '200 ml',           nutrients: { calcium: 240, b12: 0.9, vitd: 1.6, b2: 0.22 } },
+  { name: 'Eggs',           portion: '1 medium (60 g)',  nutrients: { b2: 0.27, vitd: 1.7, selenium: 15, zinc: 0.65, b12: 1.2, b5: 0.95, vita: 80, b6: 0.09, b4: 125, b7: 12 } },
+  { name: 'Chicken',        portion: '150 g breast',     nutrients: { b3: 17, b6: 1.3, b12: 0.4, selenium: 38, zinc: 1.5, b5: 1.5, b4: 70, b7: 1.5 } },
+  { name: 'Beef',           portion: '150 g',            nutrients: { b12: 2.0, zinc: 6.0, iron: 3.0, b3: 9.0, b6: 0.5, selenium: 30, b4: 75, b7: 2.5 } },
+  { name: 'Salmon',         portion: '150 g fillet',     nutrients: { vitd: 11,  b12: 4.2, b3: 12,  selenium: 43, b2: 0.5,  b6: 1.2, b5: 2.0, b4: 60, b7: 4.0 } },
+  { name: 'Tuna',           portion: '120 g (tin)',      nutrients: { b3: 13, b12: 2.7, selenium: 50, b6: 0.5, vitd: 3.8, b4: 50, b7: 2.0 } },
+  { name: 'Sardines',       portion: '90 g (tin)',        nutrients: { vitd: 4.8, b12: 3.5, calcium: 350, selenium: 30, b3: 5.4, b2: 0.22, b4: 55, b7: 2.0 } },
+  { name: 'Mackerel',       portion: '150 g fillet',     nutrients: { vitd: 6.3, b12: 5.4, selenium: 53, b2: 0.5, b3: 9.0, b6: 0.7, b4: 60, b7: 4.0 } },
+  { name: 'Chicken Liver',  portion: '75 g',             nutrients: { vita: 6400, b12: 18, b9: 600, b2: 1.3, iron: 7.5, zinc: 3.0, selenium: 35, b4: 200, b7: 28 } },
+  { name: 'Oysters',        portion: '6 medium (85 g)',  nutrients: { zinc: 39, b12: 16, selenium: 55, iron: 4.6, vitd: 3.2, b4: 30, b7: 6.0 } },
+  { name: 'Full-fat Yogurt',portion: '150 g',            nutrients: { calcium: 240, b12: 0.9, b2: 0.27, zinc: 0.9, b4: 40, b7: 0.8 } },
+  { name: 'Cheddar',        portion: '30 g',             nutrients: { calcium: 218, b12: 0.5, b2: 0.15, zinc: 0.9, b4: 16, b7: 0.4 } },
+  { name: 'Milk',           portion: '200 ml',           nutrients: { calcium: 240, b12: 0.9, vitd: 1.6, b2: 0.22, b4: 43, b7: 0.8 } },
 ];
 
 // ── Seasonal calendar ────────────────────────────────────────────────────────
