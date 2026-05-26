@@ -48,6 +48,8 @@ const ANIMAL_FOODS = [
   { name: 'Full-fat Yogurt',portion: '150 g',            nutrients: { calcium: 240, b12: 0.9, b2: 0.27, zinc: 0.9, b4: 40, b7: 0.8 } },
   { name: 'Cheddar',        portion: '30 g',             nutrients: { calcium: 218, b12: 0.5, b2: 0.15, zinc: 0.9, b4: 16, b7: 0.4 } },
   { name: 'Milk',           portion: '200 ml',           nutrients: { calcium: 240, b12: 0.9, vitd: 1.6, b2: 0.22, b4: 43, b7: 0.8 } },
+  { name: 'Feta',           portion: '100 g',             nutrients: { calcium: 360, b12: 1.2, b2: 0.84, zinc: 2.88, b4: 35, b7: 0.36, b6: 0.42, b5: 0.47 } },
+  { name: 'Pork',           portion: '150 g',             nutrients: { b1: 0.8, b3: 7.5, b6: 0.55, b12: 0.8, selenium: 33, zinc: 2.7, iron: 0.9, b4: 65, b7: 1.5, b5: 0.85, b2: 0.23 } },
 ];
 
 // ── Seasonal calendar ────────────────────────────────────────────────────────

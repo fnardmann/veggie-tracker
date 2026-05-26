@@ -999,9 +999,11 @@ const FOOD_NAMES_DE = {
   'Mackerel': 'Makrele',
   'Chicken Liver': 'Hähnchenleber',
   'Oysters': 'Austern',
-  'Full-Fat Yogurt': 'Vollfett-Joghurt',
+  'Full-fat Yogurt': 'Vollfett-Joghurt',
   'Cheddar': 'Cheddar',
   'Milk': 'Milch',
+  'Feta': 'Feta',
+  'Pork': 'Schweinefleisch',
 };
 
 // Reverse map: German display name → English canonical
