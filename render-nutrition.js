@@ -398,6 +398,8 @@ _suggExpanded = false;
     const val = totals[key] ?? 0;
     const ref = (hasAnimal ? ANIMAL_WEEKLY_REF : NUTRIENT_WEEKLY_REF)[key] ?? 0;
     const pct = ref > 0 ? Math.round((val / ref) * 100) : 0;
+    const dow = new Date().getDay();
+    const todayPace = dow === 0 ? 1 : dow / 7;
     const excludedSet = new Set(getExcludedFoods().map(f => canonicalFood(f).toLowerCase()));
 
     // Build ranked list of logged plants contributing to this nutrient
@@ -501,7 +503,7 @@ _suggExpanded = false;
       : '';
 
     const hasPoorPlantMsg = t('poorplant_' + key) !== 'poorplant_' + key;
-    const showAnimal = pct < 20 && hasPoorPlantMsg && _dietMode !== 'vegan';
+    const showAnimal = pct < todayPace * 100 && hasPoorPlantMsg && _dietMode !== 'vegan';
     let allAnimalChips = '';
     let visibleAnimalChips = '';
     let animalShowMore = '';
@@ -535,7 +537,7 @@ _suggExpanded = false;
       const deVal = (TRANSLATIONS.de || {})[base + suffix];
       return deVal ? deVal : t(base);
     };
-    const poorPlantWarning = pct < 20 && hasPoorPlantMsg ? `<div class="nutr-detail-warning">${esc(getPoorPlantMsg(key))}</div>` : '';
+    const poorPlantWarning = pct < todayPace * 100 && hasPoorPlantMsg ? `<div class="nutr-detail-warning">${esc(getPoorPlantMsg(key))}</div>` : '';
 
     const loggedLabel = getLang() === 'de' ? t('logged_this_nutrient_de') : t('logged_this_nutrient');
     const improveLabel = getLang() === 'de' ? t('would_improve_de') : t('would_improve');
