@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { setLang, t } from '../i18n.js';
 
-localStorage.setItem('lang', 'en');
+const LANG_KEY = 'veggie-lang-v1';
+localStorage.setItem(LANG_KEY, 'en');
 
 describe('render-nutrition state logic', () => {
   it('expandedNutrientKey toggles correctly', () => {
@@ -49,18 +50,18 @@ describe('render-nutrition state logic', () => {
 
 describe('i18n integration', () => {
   it('t works with getLang for covers_1_gap', () => {
-    localStorage.setItem('lang', 'en');
+    localStorage.setItem(LANG_KEY, 'en');
     expect(t('covers_1_gap')).toBe('covers 1 gap');
 
-    localStorage.setItem('lang', 'de');
+    localStorage.setItem(LANG_KEY, 'de');
     expect(t('covers_1_gap')).toBe('deckt 1 Lücke');
   });
 
   it('t works with getLang for season_badge', () => {
-    localStorage.setItem('lang', 'en');
+    localStorage.setItem(LANG_KEY, 'en');
     expect(t('season_badge')).toBe('🌱 In season');
 
-    localStorage.setItem('lang', 'de');
+    localStorage.setItem(LANG_KEY, 'de');
     expect(t('season_badge')).toBe('🌱 In Saison');
   });
 });

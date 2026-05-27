@@ -1232,6 +1232,12 @@ async function init() {
 
   // Language select
   const langSelect = document.getElementById('langSelect');
+  Object.keys(TRANSLATIONS).forEach(lang => {
+    const opt = document.createElement('option');
+    opt.value = lang;
+    opt.textContent = TRANSLATIONS[lang].lang_name || lang;
+    langSelect.appendChild(opt);
+  });
   langSelect.value = getLang();
   langSelect.addEventListener('change', () => {
     setLang(langSelect.value);

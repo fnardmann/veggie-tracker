@@ -3,6 +3,7 @@
 const TRANSLATIONS = {
   en: {
     // Meta
+    lang_name:                 'English',
     title:                      'Veggie Tracker',
     subtitle:                   'Eat 30 different plants every week',
 // Tabs
@@ -183,47 +184,26 @@ sugg_animal_label:            'Also recommended (animal)',
     logged_this_nutrient:       'Your plants this week',
     would_improve:             'Would Improve',
     poorplant_b12:    'Plants contain no B12 — supplement or eat animal foods. Liver, oysters, mackerel and eggs are the best sources.',
-    poorplant_b12_de:'Pflanzen enthalten kein B12 — supplementieren oder tierische Lebensmittel essen. Leber, Austern, Makrele und Eier sind die besten Quellen.',
     poorplant_vitd:   'Plants have almost no vitamin D. Your best source is sunlight — or eat fish, eggs and dairy.',
-    poorplant_vitd_de:'Pflanzen enthalten fast kein Vitamin D. Deine beste Quelle ist Sonnenlicht — oder iss Fisch, Eier und Milchprodukte.',
     poorplant_b1:     'Plant sources are negligible. There are no significant animal sources either — fortified foods or supplements are the main option.',
-    poorplant_b1_de:  'Pflanzliche Quellen sind unbedeutend. Es gibt auch keine nennenswerten tierischen Quellen — angereicherte Lebensmittel oder Supplements sind die Hauptoption.',
     poorplant_b2:     'Plant sources are weak. Main sources: dairy, eggs and liver.',
-    poorplant_b2_de:  'Pflanzliche Quellen sind schwach. Hauptquellen: Milchprodukte, Eier und Leber.',
     poorplant_b3:     'Plant sources are limited. Main sources: meat, poultry and fish.',
-    poorplant_b3_de:  'Pflanzliche Quellen sind begrenzt. Hauptquellen: Fleisch, Geflügel und Fisch.',
     poorplant_b4:     'Widely available — eggs and liver are the richest sources.',
-    poorplant_b4_de:  'Weit verbreitet — Eier und Leber sind die reichsten Quellen.',
     poorplant_b5:     'Found in almost all foods but portions add up slowly.',
-    poorplant_b5_de:  'In fast allen Lebensmitteln vorhanden, aber Portionen summieren sich langsam.',
     poorplant_b6:     'Well absorbed from plants. Good sources include chickpeas, banana and potato.',
-    poorplant_b6_de:  'Gut aus Pflanzen absorbierbar. Gute Quellen sind Kichererbsen, Banane und Kartoffel.',
     poorplant_b9:     'Main sources: leafy greens and legumes.',
-    poorplant_b9_de:  'Hauptquellen: Blattgemüse und Hülsenfrüchte.',
     poorplant_b7:     'Richest sources are eggs, liver and fish.',
-    poorplant_b7_de:  'Reichhaltigste Quellen sind Eier, Leber und Fisch.',
     poorplant_calcium:'Plant calcium is well absorbed but less efficiently than dairy.',
-    poorplant_calcium_de:'Pflanzliches Calcium wird gut absorbiert, aber weniger effizient als Milchprodukte.',
     poorplant_selenium:'Plant content varies with soil quality. Most reliable sources: Brazil nuts, meat and seafood.',
-    poorplant_selenium_de:'Pflanzlicher Gehalt variiert mit der Bodenqualität. Zuverlässigste Quellen: Paranüsse, Fleisch und Fisch.',
     poorplant_zinc:   'Plant zinc is less absorbed due to phytates. Meat and seafood are more reliable.',
-    poorplant_zinc_de: 'Pflanzliches Zink wird aufgrund von Phytaten weniger absorbiert. Fleisch und Fisch sind zuverlässiger.',
     poorplant_potassium:'Mainly in bananas, potatoes and spinach.',
-    poorplant_potassium_de:'Hauptsächlich in Bananen, Kartoffeln und Spinat.',
     poorplant_iron:   'Plant (non-heme) iron is absorbed less well. Combine with vitamin C to improve it.',
-    poorplant_iron_de: 'Pflanzen-Eisen (Nicht-Häm) wird schlechter absorbiert. Mit Vitamin C kombinieren, um es zu verbessern.',
     poorplant_magnesium:'Pumpkin seeds, spinach, almonds and black beans are especially rich sources.',
-    poorplant_magnesium_de:'Kürbiskerne, Spinat, Mandeln und schwarze Bohnen sind besonders reichhaltige Quellen.',
     poorplant_vita:   'Plants provide beta-carotene (precursor to vitamin A), not the active form. Orange and green plants are the best sources.',
-    poorplant_vita_de:'Pflanzen liefern Beta-Carotin (Vorläufer von Vitamin A), nicht die aktive Form. Orange und grüne Pflanzen sind die besten Quellen.',
     poorplant_vite:   'Mainly in nuts and seeds — almonds and sunflower seeds are the richest plant sources.',
-    poorplant_vite_de: 'Hauptsächlich in Nüssen und Samen — Mandeln und Sonnenblumenkerne sind die reichhaltigsten pflanzlichen Quellen.',
     poorplant_vitc:   'Widespread in fruits and vegetables.',
-    poorplant_vitc_de: 'Weit verbreitet in Obst und Gemüse.',
     poorplant_vitk:   'K1 from plants; K2 from fermentation. Leafy greens are the richest source.',
-    poorplant_vitk_de: 'K1 aus Pflanzen; K2 aus Fermentation. Blattgemüse ist die reichhaltigste Quelle.',
     poorplant_fibre:  'Almost exclusively a plant nutrient.',
-    poorplant_fibre_de: 'Fast ausschließlich ein pflanzlicher Nährstoff.',
     no_suggestions:             'No suggestions',
     show_more:                 'Show more',
     show_less:                 'Show less',
@@ -423,12 +403,6 @@ sugg_animal_label:            'Also recommended (animal)',
     trophy_weekly_goal_100_desc:'Meet weekly goal 100 times',
     trophy_weekly_goal_156:     'Three-Year Goals',
     trophy_weekly_goal_156_desc:'Meet weekly goal 156 times',
-    trophy_best_streak_7:       'Green Week',
-    trophy_best_streak_7_desc: '7-day streak on a single plant',
-    trophy_best_streak_14:      'Fortnight Fixture',
-    trophy_best_streak_14_desc:'14-day streak on a single plant',
-    trophy_best_streak_30:      'Monthly Munch',
-    trophy_best_streak_30_desc:'30-day streak on a single plant',
     plant_stats_heading:        'Plant Statistics',
     no_plants_yet:             'Log plants to see statistics.',
     show_more:                 'Show more',
@@ -457,6 +431,7 @@ sugg_animal_label:            'Also recommended (animal)',
   },
   de: {
     // Meta
+    lang_name:                 'Deutsch',
     title:                      'Veggie Tracker',
     subtitle:                   '30 verschiedene Pflanzen pro Woche essen',
     // Tabs
@@ -468,8 +443,8 @@ sugg_animal_label:            'Also recommended (animal)',
     spotlight_heading:           'Pflanzen-Schlaglicht',
     spotlight_empty:             'Tragen Sie diese Woche Lebensmittel ein, um Ihr tägliches Pflanzen-Schlaglicht freizuschalten.',
     nutrient_fact_heading:        'Nährstoff des Tages',
-    logged_this_nutrient_de:     'Ihre Pflanzen diese Woche',
-    would_improve_de:           'Würde verbessern',
+    logged_this_nutrient:     'Ihre Pflanzen diese Woche',
+    would_improve:           'Würde verbessern',
     log_food:                   'Pflanze eintragen',
     label_date:                 'Datum',
     label_food:                 'Pflanze',
@@ -541,6 +516,8 @@ sugg_animal_label:            'Also recommended (animal)',
     settings_excluded_desc:     'Lebensmittel, die Sie nie vorgeschlagen bekommen möchten — sowohl von Pflanzen- als auch Tier-Empfehlungen entfernt.',
     excluded_placeholder:       'Lebensmittelname…',
     excluded_add:               'Ausschließen',
+    excluded_none:             'Keine ausgeschlossenen Lebensmittel.',
+    excluded_remove:            'Entfernen',
     btn_save:                   'Speichern',
     btn_cancel:                 'Abbrechen',
     btn_reset:                  'Zurücksetzen',
@@ -567,6 +544,12 @@ sugg_animal_label:            'Also recommended (animal)',
     streak_total:               'Gesamttage',
     no_streaks_yet:             'Pflanzen eintragen, um Serien zu sehen.',
     no_history:                 'Noch kein Verlauf.',
+    no_plants_yet:             'Pflanzen eintragen, um Statistiken zu sehen.',
+    plant_stats_heading:        'Pflanzenstatistik',
+    no_logged_today:            'Heute noch nichts eingetragen.',
+    all_logged_today:           'Alle aktuellen Pflanzen heute eingetragen!',
+    none_this_week:             'Diese Woche noch nichts.',
+    animal_week_count:          '{n}× diese Woche',
     x_plants:                   '{n} Pflanze',
     x_plants_plural:            '{n} Pflanzen',
     fetching:                   'Nährwertdaten laden…',
@@ -576,6 +559,20 @@ sugg_animal_label:            'Also recommended (animal)',
     empty_log_suggestions:      'Pflanzen eintragen, um Empfehlungen zu sehen.',
     empty_log_trend:            'Pflanzen eintragen, um Trends zu sehen.',
     no_nutrition_data:          'Keine Nährwertdaten für diese Woche.',
+    col_portion:                'Portion',
+    total_this_week:            'Gesamt diese Woche',
+    all_logged:                 'Alle eingetragenen Pflanzen',
+    goal_label:                 'Ziel ({n})',
+    heatmap_mon:                'Mo',
+    heatmap_wed:                'Mi',
+    heatmap_fri:                'Fr',
+    heatmap_less:               'Weniger',
+    heatmap_more:               'Mehr',
+    food_db_portion_label:      'Portion',
+    food_db_no_match:           'Keine Lebensmittel gefunden.',
+    food_db_no_data:            'Noch keine Nährwertdaten für dieses Lebensmittel.',
+    portions_none_custom:       'Keine eigenen Portionen. Oben suchen, um eine Portion festzulegen.',
+    portions_no_match:          'Keine Lebensmittel gefunden.',
     settings_foodfacts_heading:         'Lebensmittel-Fakten',
     settings_foodfacts_title:           'Lebensmittel-Fakt anzeigen',
     settings_foodfacts_desc:            'Zufälligen Lebensmittel-Fakt auf dem Startbildschirm anzeigen.',
@@ -585,6 +582,8 @@ sugg_animal_label:            'Also recommended (animal)',
     // Trophies
     trophies_heading:           'Trophäen',
     trophies_note:              'Errungenschaften durch Eintragen von Pflanzen freischalten',
+    trophy_earned:              'Errungen!',
+    trophy_progress:             '{current} / {target}',
     trophy_30variety:           'Vielfalt',
     trophy_30variety_desc:      '30 verschiedene Pflanzen in einer Woche',
     trophy_weekly_10:           'Erste Woche',
@@ -673,27 +672,27 @@ sugg_animal_label:            'Also recommended (animal)',
     sugg_general_plant_label:   'Top Pflanzen',
     sugg_vit_specific:          'Am besten für {vit}',
     sugg_general_animal_label:   'Top Tierische Lebensmittel',
-    poorplant_b12_de:  'Pflanzen enthalten kein B12 — supplementieren oder tierische Lebensmittel essen. Leber, Austern, Makrele und Eier sind die besten Quellen.',
-    poorplant_vitd_de: 'Pflanzen enthalten fast kein Vitamin D. Deine beste Quelle ist Sonnenlicht — oder iss Fisch, Eier und Milchprodukte.',
-    poorplant_b1_de:  'Pflanzliche Quellen sind unbedeutend. Es gibt auch keine nennenswerten tierischen Quellen — angereicherte Lebensmittel oder Supplements sind die Hauptoption.',
-    poorplant_b2_de:  'Pflanzliche Quellen sind schwach. Hauptquellen: Milchprodukte, Eier und Leber.',
-    poorplant_b3_de:  'Pflanzliche Quellen sind begrenzt. Hauptquellen: Fleisch, Geflügel und Fisch.',
-    poorplant_b4_de:  'Weit verbreitet — Eier und Leber sind die reichsten Quellen.',
-    poorplant_b5_de:  'In fast allen Lebensmitteln vorhanden, aber Portionen summieren sich langsam.',
-    poorplant_b6_de:  'Gut aus Pflanzen absorbierbar. Gute Quellen sind Kichererbsen, Banane und Kartoffel.',
-    poorplant_b7_de:  'Reichhaltigste Quellen sind Eier, Leber und Fisch.',
-    poorplant_b9_de:  'Hauptquellen: Blattgemüse und Hülsenfrüchte.',
-    poorplant_calcium_de:'Pflanzliches Calcium wird gut absorbiert, aber weniger effizient als Milchprodukte.',
-    poorplant_selenium_de:'Pflanzlicher Gehalt variiert mit der Bodenqualität. Zuverlässigste Quellen: Paranüsse, Fleisch und Fisch.',
-    poorplant_zinc_de: 'Pflanzliches Zink wird aufgrund von Phytaten weniger absorbiert. Fleisch und Fisch sind zuverlässiger.',
-    poorplant_potassium_de:'Hauptsächlich in Bananen, Kartoffeln und Spinat.',
-    poorplant_iron_de: 'Pflanzen-Eisen (Nicht-Häm) wird schlechter absorbiert. Mit Vitamin C kombinieren, um es zu verbessern.',
-    poorplant_magnesium_de:'Kürbiskerne, Spinat, Mandeln und schwarze Bohnen sind besonders reichhaltige Quellen.',
-    poorplant_vita_de:'Pflanzen liefern Beta-Carotin (Vorläufer von Vitamin A), nicht die aktive Form. Orange und grüne Pflanzen sind die besten Quellen.',
-    poorplant_vite_de: 'Hauptsächlich in Nüssen und Samen — Mandeln und Sonnenblumenkerne sind die reichhaltigsten pflanzlichen Quellen.',
-    poorplant_vitc_de: 'Weit verbreitet in Obst und Gemüse.',
-    poorplant_vitk_de: 'K1 aus Pflanzen; K2 aus Fermentation. Blattgemüse ist die reichhaltigste Quelle.',
-    poorplant_fibre_de: 'Fast ausschließlich ein pflanzlicher Nährstoff.',
+    poorplant_b12:  'Pflanzen enthalten kein B12 — supplementieren oder tierische Lebensmittel essen. Leber, Austern, Makrele und Eier sind die besten Quellen.',
+    poorplant_vitd: 'Pflanzen enthalten fast kein Vitamin D. Deine beste Quelle ist Sonnenlicht — oder iss Fisch, Eier und Milchprodukte.',
+    poorplant_b1:  'Pflanzliche Quellen sind unbedeutend. Es gibt auch keine nennenswerten tierischen Quellen — angereicherte Lebensmittel oder Supplements sind die Hauptoption.',
+    poorplant_b2:  'Pflanzliche Quellen sind schwach. Hauptquellen: Milchprodukte, Eier und Leber.',
+    poorplant_b3:  'Pflanzliche Quellen sind begrenzt. Hauptquellen: Fleisch, Geflügel und Fisch.',
+    poorplant_b4:  'Weit verbreitet — Eier und Leber sind die reichsten Quellen.',
+    poorplant_b5:  'In fast allen Lebensmitteln vorhanden, aber Portionen summieren sich langsam.',
+    poorplant_b6:  'Gut aus Pflanzen absorbierbar. Gute Quellen sind Kichererbsen, Banane und Kartoffel.',
+    poorplant_b7:  'Reichhaltigste Quellen sind Eier, Leber und Fisch.',
+    poorplant_b9:  'Hauptquellen: Blattgemüse und Hülsenfrüchte.',
+    poorplant_calcium:'Pflanzliches Calcium wird gut absorbiert, aber weniger effizient als Milchprodukte.',
+    poorplant_selenium:'Pflanzlicher Gehalt variiert mit der Bodenqualität. Zuverlässigste Quellen: Paranüsse, Fleisch und Fisch.',
+    poorplant_zinc: 'Pflanzliches Zink wird aufgrund von Phytaten weniger absorbiert. Fleisch und Fisch sind zuverlässiger.',
+    poorplant_potassium:'Hauptsächlich in Bananen, Kartoffeln und Spinat.',
+    poorplant_iron: 'Pflanzen-Eisen (Nicht-Häm) wird schlechter absorbiert. Mit Vitamin C kombinieren, um es zu verbessern.',
+    poorplant_magnesium:'Kürbiskerne, Spinat, Mandeln und schwarze Bohnen sind besonders reichhaltige Quellen.',
+    poorplant_vita:'Pflanzen liefern Beta-Carotin (Vorläufer von Vitamin A), nicht die aktive Form. Orange und grüne Pflanzen sind die besten Quellen.',
+    poorplant_vite: 'Hauptsächlich in Nüssen und Samen — Mandeln und Sonnenblumenkerne sind die reichhaltigsten pflanzlichen Quellen.',
+    poorplant_vitc: 'Weit verbreitet in Obst und Gemüse.',
+    poorplant_vitk: 'K1 aus Pflanzen; K2 aus Fermentation. Blattgemüse ist die reichhaltigste Quelle.',
+    poorplant_fibre: 'Fast ausschließlich ein pflanzlicher Nährstoff.',
     // Food database
     food_db_heading:            'Lebensmitteldatenbank',
     food_db_note:               'Beliebiges Lebensmittel suchen · zeigt alle Nährstoffe pro typischer Portion',
@@ -705,6 +704,7 @@ sugg_animal_label:            'Also recommended (animal)',
     show_more:                  'Mehr anzeigen',
     show_less:                  'Weniger anzeigen',
     sugg_variety_label:         'Varianten',
+    sugg_show_more:             '{n} weitere Empfehlungen',
     hint_vitd:                  'Enthält fast kein Vitamin D — für ausreichende Aufnahme Sonnenlicht, fetter Fisch oder Eier empfohlen',
     // Misc
     log_food_ok:                'Eingetragen!',
@@ -744,8 +744,11 @@ sugg_animal_label:            'Also recommended (animal)',
   },
 };
 
-// ── Food name translations (English canonical → German display) ───────────────
-const FOOD_NAMES_DE = {
+// ── Food name translations (English canonical → display per language) ─────────
+// FOOD_NAMES[lang][canonicalEnglish] = displayName
+const FOOD_NAMES = {
+  en: {},
+  de: {
   // Vegetables
   'Artichoke': 'Artischocke',
   'Arugula': 'Rucola',
@@ -1002,12 +1005,16 @@ const FOOD_NAMES_DE = {
   'Milk': 'Milch',
   'Feta': 'Feta',
   'Pork': 'Schweinefleisch',
+  },
 };
 
-// Reverse map: German display name → English canonical
-const FOOD_NAMES_DE_REVERSE = Object.fromEntries(
-  Object.entries(FOOD_NAMES_DE).map(([en, de]) => [de.toLowerCase(), en])
-);
+// FOOD_NAMES_REVERSE[lang][lowercaseDisplay] = canonicalEnglish
+const FOOD_NAMES_REVERSE = {
+  en: {},
+  de: Object.fromEntries(
+    Object.entries(FOOD_NAMES.de).map(([en, de]) => [de.toLowerCase(), en])
+  ),
+};
 
 // Extra synonyms not covered by the primary maps (lowercase → English canonical)
 const FOOD_ALIASES = {
@@ -1231,20 +1238,18 @@ const FOOD_ALIASES = {
 
 // Translate a stored (English canonical) food name for display
 function tFood(name) {
-  if (getLang() !== 'de') return name;
+  const lang = getLang();
+  if (lang === 'en') return name;
   const title = name.replace(/\b\w/g, c => c.toUpperCase());
-  return FOOD_NAMES_DE[title] ?? title;
+  return FOOD_NAMES[lang]?.[title] ?? title;
 }
 
-// Given a user-typed name (possibly German or aliased), return the English canonical name for storage
+// Given a user-typed name (possibly in another language or aliased), return the English canonical name for storage
 function canonicalFood(name) {
   const trimmed = name.trim();
   const lower = trimmed.toLowerCase();
   const lang = getLang();
-  if (lang === 'de') {
-    return FOOD_NAMES_DE_REVERSE[lower] ?? FOOD_ALIASES.de[lower] ?? trimmed;
-  }
-  return FOOD_ALIASES.en[lower] ?? trimmed;
+  return FOOD_NAMES_REVERSE[lang]?.[lower] ?? FOOD_ALIASES[lang]?.[lower] ?? trimmed;
 }
 
 const LANG_KEY = 'veggie-lang-v1';

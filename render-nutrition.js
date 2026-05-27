@@ -531,16 +531,11 @@ _suggExpanded = false;
         animalShowMore = `<button class="nutr-detail-show-more" data-show="animal">${_showAllAnimalChips ? t('show_less') : t('show_more')}</button>`;
       }
     }
-    const getPoorPlantMsg = (key) => {
-      const base = `poorplant_${key}`;
-      const suffix = getLang() === 'de' ? '_de' : '';
-      const deVal = (TRANSLATIONS.de || {})[base + suffix];
-      return deVal ? deVal : t(base);
-    };
+    const getPoorPlantMsg = (key) => t(`poorplant_${key}`);
     const poorPlantWarning = pct < todayPace * 100 && hasPoorPlantMsg ? `<div class="nutr-detail-warning">${esc(getPoorPlantMsg(key))}</div>` : '';
 
-    const loggedLabel = getLang() === 'de' ? t('logged_this_nutrient_de') : t('logged_this_nutrient');
-    const improveLabel = getLang() === 'de' ? t('would_improve_de') : t('would_improve');
+    const loggedLabel = t('logged_this_nutrient');
+    const improveLabel = t('would_improve');
 
     const closeBtn = `<button class="nutr-detail-close" data-key="${key}" title="Close">✕</button>`;
     expandedDetailEl.innerHTML = `
