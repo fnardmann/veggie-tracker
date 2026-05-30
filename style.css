@@ -286,6 +286,10 @@ main {
 }
 
 /* ── Today entry list ───────────────────────────────────────────────────── */
+.date-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: .85rem; color: var(--c-text2); }
+.date-nav-btn { background: var(--c-bg2); border: 1px solid var(--c-pale); border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: .9rem; color: var(--c-text); }
+.date-nav-btn:hover { background: var(--c-pale); }
+.date-nav-btn:disabled { opacity: .4; cursor: default; }
 .entry-list { display: flex; flex-direction: column; gap: 6px; }
 .entry-row {
   display: flex;

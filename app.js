@@ -575,19 +575,22 @@ function renderWeeklyProgress() {
 
 // ── Section renderers ─────────────────────────────────────────────────────────
 
+let selectedDate = todayStr();
+
 function renderToday() {
-  const today = todayStr();
   document.getElementById('todayHeading').textContent =
-    `${t('today')} · ${new Date().toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'short' })}`;
+    selectedDate === todayStr()
+      ? `${t('today')} · ${new Date().toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'short' })}`
+      : fmtDate(selectedDate);
 
   const { entries } = getData();
-  const todayEntries = entries.filter(e => e.date === today);
+  const dayEntries = entries.filter(e => e.date === selectedDate);
   const container = document.getElementById('todayList');
 
-  if (todayEntries.length === 0) {
+  if (dayEntries.length === 0) {
     container.innerHTML = `<p class="empty">${t('no_logged_today')}</p>`;
   } else {
-    container.innerHTML = todayEntries.map(e => `
+    container.innerHTML = dayEntries.map(e => `
       <div class="entry-row">
         <span class="entry-veggie">${esc(tFood(e.vegetable))}</span>
         <button class="delete-btn" data-id="${esc(e.id)}" title="Remove">×</button>
@@ -597,6 +600,11 @@ function renderToday() {
       btn.addEventListener('click', () => { removeEntry(btn.dataset.id); renderAll(); })
     );
   }
+
+  const prevBtn = document.getElementById('prevDayBtn');
+  const nextBtn = document.getElementById('nextDayBtn');
+  prevBtn.disabled = selectedDate <= '2020-01-01';
+  nextBtn.disabled = selectedDate >= todayStr();
 }
 
 function renderQuickAdd() {
@@ -1141,6 +1149,20 @@ async function init() {
     });
   }
   populateDatalist();
+
+  document.getElementById('prevDayBtn').addEventListener('click', () => {
+    if (selectedDate > '2020-01-01') {
+      selectedDate = addDays(selectedDate, -1);
+      renderToday();
+    }
+  });
+
+  document.getElementById('nextDayBtn').addEventListener('click', () => {
+    if (selectedDate < todayStr()) {
+      selectedDate = addDays(selectedDate, 1);
+      renderToday();
+    }
+  });
 
   document.getElementById('dateInput').value = todayStr();
 
