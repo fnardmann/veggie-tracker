@@ -718,6 +718,7 @@ const FOOD_NAMES = {
   'Brussels Sprouts': 'Rosenkohl',
   'Butternut Squash': 'Butternusskürbis',
   'Cabbage': 'Kohl',
+  'Cabbage Salad (Vinegar Dressing)': 'Krautsalat (Essig-Öl)',
   'Carrot': 'Karotte',
   'Cauliflower': 'Blumenkohl',
   'Celeriac': 'Knollensellerie',
@@ -727,6 +728,7 @@ const FOOD_NAMES = {
   'Chilli': 'Chili',
   'Chives': 'Schnittlauch',
   'Courgette': 'Zucchini',
+  'Cooked Red Cabbage': 'Rotkraut (gekocht)',
   'Cucumber': 'Gurke',
   'Edamame': 'Edamame',
   'Endive': 'Endivie',
@@ -756,6 +758,7 @@ const FOOD_NAMES = {
   'Radicchio': 'Radicchio',
   'Radish': 'Radieschen',
   'Red Cabbage': 'Rotkohl',
+  'Red Cabbage Salad (Vinegar Dressing)': 'Rotkohlsalat (Essig-Öl)',
   'Red Onion': 'Rote Zwiebel',
   'Rocket': 'Rucola',
   'Romanesco': 'Romanesco',
@@ -972,6 +975,11 @@ const FOOD_NAMES_REVERSE = {
 const FOOD_ALIASES = {
   de: {
     // already existing variants
+    'rotkraut':          'Cooked Red Cabbage',
+    'blaukraut':         'Cooked Red Cabbage',
+    'krautsalat':        'Cabbage Salad (Vinegar Dressing)',
+    'weißkrautsalat':    'Cabbage Salad (Vinegar Dressing)',
+    'rotkohlsalat':      'Red Cabbage Salad (Vinegar Dressing)',
     'hafer':             'Oats',
     'heidelbeere':       'Blueberry',
     'heidelbeeren':      'Blueberry',
@@ -1201,7 +1209,7 @@ function canonicalFood(name) {
   const trimmed = name.trim();
   const lower = trimmed.toLowerCase();
   const lang = getLang();
-  return FOOD_NAMES_REVERSE[lang]?.[lower] ?? FOOD_ALIASES[lang]?.[lower] ?? trimmed;
+  return FOOD_NAMES_REVERSE[lang]?.[lower] ?? FOOD_ALIASES[lang]?.[lower] ?? FOOD_ALIASES.de[lower] ?? trimmed;
 }
 
 const LANG_KEY = 'veggie-lang-v1';

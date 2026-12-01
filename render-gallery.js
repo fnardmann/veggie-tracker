@@ -495,17 +495,17 @@ async function navigateModal(dir) {
   let canvas;
   if (_modalType === 'week') {
     const weekEnd = addDays(_modalDate, 6);
-    const foods = [...new Set(
-      entries.filter(e => e.date >= _modalDate && e.date <= weekEnd).map(e => e.vegetable)
-    )];
+    const foods = [...new Map(
+      entries.filter(e => e.date >= _modalDate && e.date <= weekEnd).map(e => [plantKey(e.vegetable), e.vegetable])
+    ).values()];
     canvas = await drawWeekCard(_modalDate, foods);
   } else {
     const byDate = new Map();
     for (const e of entries) {
-      if (!byDate.has(e.date)) byDate.set(e.date, new Set());
-      byDate.get(e.date).add(e.vegetable);
+      if (!byDate.has(e.date)) byDate.set(e.date, new Map());
+      byDate.get(e.date).set(plantKey(e.vegetable), e.vegetable);
     }
-    const foods = [...(byDate.get(_modalDate) ?? new Set())];
+    const foods = [...(byDate.get(_modalDate)?.values() ?? [])];
     canvas = await drawDayCard(_modalDate, foods);
   }
   _modalCanvas = canvas;
@@ -609,8 +609,8 @@ async function renderDailyCards() {
 
   const byDate = new Map();
   for (const e of entries) {
-    if (!byDate.has(e.date)) byDate.set(e.date, new Set());
-    byDate.get(e.date).add(e.vegetable);
+    if (!byDate.has(e.date)) byDate.set(e.date, new Map());
+    byDate.get(e.date).set(plantKey(e.vegetable), e.vegetable);
   }
 
   const dates = [...byDate.keys()].sort().reverse().slice(0, 5);
@@ -628,7 +628,7 @@ async function renderDailyCards() {
   container.innerHTML = '';
 
   for (const date of dates) {
-    const foods = [...byDate.get(date)];
+    const foods = [...byDate.get(date).values()];
     const seed  = simpleHash(date + ':' + [...foods].sort().join(','));
 
     const prev = existing.get(date);
@@ -658,8 +658,8 @@ async function renderWeeklyCards() {
   const byWeek = new Map();
   for (const e of entries) {
     const ws = getWeekStart(e.date);
-    if (!byWeek.has(ws)) byWeek.set(ws, new Set());
-    byWeek.get(ws).add(e.vegetable);
+    if (!byWeek.has(ws)) byWeek.set(ws, new Map());
+    byWeek.get(ws).set(plantKey(e.vegetable), e.vegetable);
   }
 
   const weeks = [...byWeek.keys()].sort().reverse().slice(0, 5);
@@ -677,7 +677,7 @@ async function renderWeeklyCards() {
   container.innerHTML = '';
 
   for (const ws of weeks) {
-    const foods = [...byWeek.get(ws)];
+    const foods = [...byWeek.get(ws).values()];
     const seed  = simpleHash(ws + ':' + [...foods].sort().join(','));
 
     const prev = existing.get(ws);
