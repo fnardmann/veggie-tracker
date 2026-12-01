@@ -30,7 +30,7 @@ Research from the [American Gut Project](https://pubmed.ncbi.nlm.nih.gov/2979580
 
 ## Adding a plant
 
-Add one record to `food-catalog.js` with its stable English `name`, German `de` label, optional `aliases`, and per-100 g `nutrition` values (including a typical portion `g`). The app derives its autocomplete, translated names, and static nutrition lookups from that record. Do not change existing English names: saved entries use them as identifiers.
+Add one record to `food-catalog.js` with its stable English `name`, German `de` label, optional `aliases` and `plantId`, and per-100 g `nutrition` values (including a typical portion `g`). For new foods include `nutritionSource` with the exact source URL or dataset identifier; older records without a documented source are marked accordingly in the app. The app derives its autocomplete, translated names, and static nutrition lookups from that record. Do not change existing English names: saved entries use them as identifiers.
 
 ## Running locally
 
@@ -56,3 +56,5 @@ Then open `http://localhost:3000`.
 ## License
 
 MIT
+
+Plant variants and preparations sharing a `plantId` count once toward the 30-plant goal; nutritional estimates still reflect each logged food. Exports contain entries and settings and can be imported repeatedly without duplicating them. Keep a backup because browser storage can be cleared. Chart.js 4.4.0 is bundled locally under `vendor/` with its MIT license for reliable offline use.

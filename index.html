@@ -142,6 +142,7 @@
               <input type="file" id="importInput" accept=".json" style="display:none">
             </div>
           </div>
+          <p class="nutrition-note" data-i18n="backup_note">Your entries stay in this browser. Export a backup occasionally.</p>
           <div id="historyList"></div>
         </section>
       </div>
@@ -352,8 +353,8 @@
       <!-- Weekly progress vs. recommended -->
       <section class="card">
         <div class="nutrition-header">
-          <h2 data-i18n="nutrition_totals_heading">This Week — vs. Recommended</h2>
-          <span class="nutrition-note" data-i18n="nutrition_totals_note">% of weekly reference intake · tap a row for details</span>
+          <h2 data-i18n="nutrition_totals_heading">Estimated nutrients this week</h2>
+          <span class="nutrition-note" data-i18n="nutrition_totals_note">Estimates from typical portions; missing nutrients are not counted. Tap a row for details.</span>
         </div>
         <div class="week-nav" id="weekNavTotals" hidden>
           <button id="prevWeekTotals" class="week-nav-btn">←</button>
@@ -425,7 +426,7 @@
 
   <script defer src="https://cdn.vercel-insights.com/v1/speed-insights/script.js"></script>
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="vendor/chart.umd.js"></script>
   <script src="food-catalog.js"></script>
   <script src="i18n.js"></script>
   <script src="nutrition.js"></script>

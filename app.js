@@ -49,7 +49,7 @@ function fmtWeekRange(weekStart) {
 // ── Analytics ─────────────────────────────────────────────────────────────────
 
 function uniqueVeggies(entries) {
-  return [...new Set(entries.map(e => e.vegetable.toLowerCase()))];
+  return [...new Set(entries.map(e => plantIdentity(e.vegetable)))];
 }
 
 function entriesInRange(entries, from, to) {
@@ -319,7 +319,7 @@ function dailyStreak() {
   const dateMap = new Map();
   for (const e of entries) {
     if (!dateMap.has(e.date)) dateMap.set(e.date, new Set());
-    dateMap.get(e.date).add(e.vegetable.toLowerCase());
+    dateMap.get(e.date).add(plantIdentity(e.vegetable));
   }
   const min = getDailyGoal();
   const today = todayStr();
@@ -353,7 +353,7 @@ function veggieStreaks() {
   const { entries } = getData();
   const map = new Map();
   for (const e of entries) {
-    const key = e.vegetable.toLowerCase();
+    const key = plantIdentity(e.vegetable);
     if (!map.has(key)) map.set(key, { name: e.vegetable, dates: new Set() });
     map.get(key).dates.add(e.date);
   }
@@ -497,7 +497,7 @@ function renderWeeklyProgress() {
   });
 
   const uniqueNames = [...new Map(
-    entries.map(e => [e.vegetable.toLowerCase(), e.vegetable])
+    entries.map(e => [plantIdentity(e.vegetable), e.vegetable])
   ).values()].sort((a, b) => tFood(a).localeCompare(tFood(b), getLang()));
 
   document.getElementById('weeklyVeggies').innerHTML =
@@ -542,13 +542,13 @@ function renderToday() {
 function renderQuickAdd() {
   const { entries } = getData();
   const today = todayStr();
-  const todayVeggies = new Set(entries.filter(e => e.date === today).map(e => e.vegetable.toLowerCase()));
+  const todayVeggies = new Set(entries.filter(e => e.date === today).map(e => plantIdentity(e.vegetable)));
 
   // Most recently eaten unique veggies not yet logged today
   const seen = new Set();
   const recent = [];
   for (const e of entries) {
-    const key = e.vegetable.toLowerCase();
+    const key = plantIdentity(e.vegetable);
     if (!seen.has(key) && !todayVeggies.has(key)) {
       seen.add(key);
       recent.push(e.vegetable);
@@ -571,9 +571,9 @@ function renderQuickAdd() {
 
 function computeVeggieDetail(foodName) {
   const { entries } = getData();
-  const key = foodName.toLowerCase();
+  const key = plantIdentity(foodName);
   const dates = [...new Set(
-    entries.filter(e => e.vegetable.toLowerCase() === key).map(e => e.date)
+    entries.filter(e => plantIdentity(e.vegetable) === key).map(e => e.date)
   )].sort();
   if (!dates.length) return null;
 
@@ -744,7 +744,7 @@ function renderHeatmap() {
   const dateCounts = new Map();
   for (const e of entries) {
     if (!dateCounts.has(e.date)) dateCounts.set(e.date, new Set());
-    dateCounts.get(e.date).add(e.vegetable.toLowerCase());
+    dateCounts.get(e.date).add(plantIdentity(e.vegetable));
   }
 
   const today = todayStr();
@@ -937,62 +937,23 @@ function exportData() {
   const a = document.createElement('a');
   a.href = url;
   a.download = `veggie-tracker-${todayStr()}.json`;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function importData(file) {
   const reader = new FileReader();
   reader.onload = e => {
     try {
-      const imported = JSON.parse(e.target.result);
-      if (!imported.entries || !Array.isArray(imported.entries)) throw new Error('Bad format');
-      const current = getData();
-      const existingIds = new Set(current.entries.map(e => e.id));
-      for (const entry of imported.entries) {
-        if (!existingIds.has(entry.id)) current.entries.push(entry);
-      }
-      current.entries.sort((a, b) => b.date.localeCompare(a.date));
-      if (imported.animalCounts && typeof imported.animalCounts === 'object') {
-        current.animalCounts = imported.animalCounts;
-      }
-      saveData(current);
-      // Clean up any dates that now have empty counts
-      const ac = current.animalCounts;
-      for (const date of Object.keys(ac)) {
-        if (Object.keys(ac[date]).length === 0) delete ac[date];
-      }
-      if (imported.portions && typeof imported.portions === 'object') {
-        const merged = { ...getPortions(), ...imported.portions };
-        localStorage.setItem(PORTION_KEY, JSON.stringify(merged));
-      }
-      if (imported.settings && typeof imported.settings === 'object') {
-        const merged = { ...getSettings(), ...imported.settings };
-        saveSettings(merged);
-      }
-      if (imported.lang && typeof imported.lang === 'string') {
-        setLang(imported.lang);
-      }
-      if (imported.trophies && Array.isArray(imported.trophies)) {
-        const current = getEarnedTrophies();
-        const earned = new Map(current.map(t => [t.id, t]));
-        for (const t of imported.trophies) {
-          if (earned.has(t.id)) {
-            const existing = earned.get(t.id);
-            if (t.earnedDate && (!existing.earnedDate || t.earnedDate > existing.earnedDate)) {
-              existing.earnedDate = t.earnedDate;
-            }
-          } else {
-            current.push(t);
-          }
-        }
-        saveEarnedTrophies(current);
-      }
+      applyBackupImport(JSON.parse(e.target.result));
       renderAll();
     } catch {
       alert(t('err_import_failed'));
     }
   };
+  reader.onerror = () => alert(t('err_import_failed'));
   reader.readAsText(file);
 }
 

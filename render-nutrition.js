@@ -343,6 +343,7 @@ _suggExpanded = false;
       const val = totals[key] ?? (key === 'vitd' ? 0 : null);
       const ref = (progressRef[key] ?? NUTRIENT_WEEKLY_REF[key]) ?? 0;
       if (val == null && key !== 'selenium' && key !== 'b12') return '';
+      const missing = val == null && key === 'selenium';
       const safeVal = val ?? 0;
       const pct = ref > 0 ? Math.min(1, safeVal / ref) : 0;
       const pctDisplay = Math.round(pct * 100);
@@ -360,11 +361,11 @@ _suggExpanded = false;
         <div class="nutr-progress-row nutr-progress-row--clickable${isExpanded ? ' nutr-progress-row--expanded' : ''}" data-nutrient-key="${key}">
           <div class="nutr-progress-header">
             <span class="nutr-progress-label">${esc(t('nutrient_' + key))}${labelSuffix}</span>
-            <span class="nutr-progress-value">${fmtVal(safeVal)} / ${fmtVal(ref)} ${esc(unit)} · <strong>${pctDisplay}%</strong></span>
+            <span class="nutr-progress-value">${missing ? esc(t('nutrient_unknown')) : `${fmtVal(safeVal)} / ${fmtVal(ref)} ${esc(unit)} · <strong>${pctDisplay}%</strong>`}</span>
           </div>
           <div class="nutr-bar-track">
             <div class="nutr-bar-fill" style="width:${pct * 100}%;background:${barColor}"></div>
-            ${showPace ? `<div class="nutr-bar-pace" style="left:${(pace * 100).toFixed(1)}%"></div>` : ''}
+            ${showPace && !missing ? `<div class="nutr-bar-pace" style="left:${(pace * 100).toFixed(1)}%"></div>` : ''}
           </div>
         </div>`;
     }).join('');
@@ -1112,8 +1113,8 @@ function renderFoodDatabase() {
 
     let detailHtml = '';
     if (isOpen) {
-      if (!data) {
-        detailHtml = `<div class="food-db-detail"><p class="empty">${t('food_db_no_data')}</p></div>`;
+      if (!data?.g) {
+        detailHtml = `<div class="food-db-detail"><p class="empty">${t(data ? 'food_db_partial' : 'food_db_no_data')}</p></div>`;
       } else {
         const factor = portionG / 100;
         const rows = NUTRIENT_DEFS.map(({ key, unit }) => {
@@ -1129,9 +1130,11 @@ function renderFoodDatabase() {
             ${pctStr}
           </div>`;
         }).join('');
+        const source = FOOD_BY_NAME.get(food)?.nutritionSource;
         detailHtml = `<div class="food-db-detail">
           <p class="food-db-portion-note">${t('food_db_portion_label')}: <strong>${portionG} ${portionUnit(food)}</strong></p>
           <div class="food-db-nut-list">${rows}</div>
+          <p class="food-db-portion-note">${source ? `${esc(t('food_db_source_label'))}: ${esc(source)}` : esc(t('food_db_source_unknown'))}</p>
         </div>`;
       }
     }
@@ -1139,7 +1142,7 @@ function renderFoodDatabase() {
     return `<div class="food-db-row${isOpen ? ' food-db-row--open' : ''}" data-food="${esc(food)}">
       <div class="food-db-row-main">
         <span class="food-db-name">${esc(displayName)}</span>
-        <span class="food-db-portion">${portionG} ${portionUnit(food)}</span>
+        <span class="food-db-portion">${data?.g ? `${portionG} ${portionUnit(food)}` : '—'}</span>
         <span class="food-db-chevron">${isOpen ? '▾' : '▸'}</span>
       </div>
       ${detailHtml}

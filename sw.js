@@ -1,11 +1,12 @@
 'use strict';
 
-const CACHE = 'veggie-tracker-v143';
+const CACHE = 'veggie-tracker-v144';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './food-catalog.js',
+  './vendor/chart.umd.js',
   './i18n.js',
   './nutrition.js',
   './data.js',
@@ -16,7 +17,6 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './manifest.json',
-  'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js',
 ];
 
 self.addEventListener('install', e => {

@@ -62,11 +62,11 @@ const TRANSLATIONS = {
     share_title:                'My plants today — Veggie Tracker',
     copied:                     'Copied!',
     nutrition_per_food_heading: 'This Week — Per Plant',
-    nutrition_per_food_note:    'per typical portion · static data + Open Food Facts',
-    nutrition_totals_heading:   'This Week — vs. Recommended',
-    nutrition_totals_note:      'sum of all portions · from logged plants only · DGE reference values',
+    nutrition_per_food_note:    'Estimates per typical portion · missing values are shown as —',
+    nutrition_totals_heading:   'Estimated nutrients this week',
+    nutrition_totals_note:      'Based on typical portions, not measured intake · missing nutrients are not counted',
     nutrition_sugg_heading:     'What to Eat More Of',
-    nutrition_sugg_note:        'sorted by covered nutrient gaps · DGE reference values',
+    nutrition_sugg_note:        'Based on estimated intake and reference values',
     nutrition_sources_heading:  'Top Sources This Week',
     nutrition_sources_note:     'which of your logged plants contributed most to each nutrient',
     nutrition_trend_heading:    'Nutrient Trend — last 12 weeks (% of weekly ref)',
@@ -171,6 +171,11 @@ sugg_animal_label:            'Also recommended (animal)',
     food_db_search_placeholder:         'Search foods…',
     food_db_no_match:                   'No foods found.',
     food_db_no_data:                    'No nutrition data for this food yet.',
+    food_db_partial:                    'Nutrient data is incomplete; no reliable portion estimate is available.',
+    food_db_source_unknown:             'Source of these legacy values is not documented.',
+    food_db_source_label:               'Source',
+    backup_note:                        'Your entries stay in this browser. Export a backup occasionally.',
+    nutrient_unknown:                   'No data',
     food_db_portion_label:              'Portion',
     food_db_more_results:               '…and {n} more — narrow your search',
     col_portion:                'Portion',
@@ -437,10 +442,10 @@ sugg_animal_label:            'Also recommended (animal)',
     btn_close:                  'Schließen',
     btn_delete:                 'Löschen',
     // Nutrition
-    nutrition_totals_heading:   'Diese Woche — vs. Empfohlen',
-    nutrition_totals_note:      'Summe aller Portionen · nur aus eingetragenen Pflanzen · DGE Referenzwerte',
+    nutrition_totals_heading:   'Geschätzte Nährstoffe diese Woche',
+    nutrition_totals_note:      'Aus typischen Portionen geschätzt, keine gemessene Aufnahme · fehlende Werte nicht mitgerechnet',
     nutrition_sugg_heading:     'Was man mehr essen sollte',
-    nutrition_sugg_note:        'sortiert nach abgedeckten Nährstofflücken · DGE Referenzwerte',
+    nutrition_sugg_note:        'Basierend auf geschätzter Aufnahme und Richtwerten',
     nutrition_sources_heading:  'Top Quellen diese Woche',
     nutrition_sources_note:     'welche Ihrer eingetragenen Pflanzen am meisten zu jedem Nährstoff beigetragen haben',
     nutrition_trend_heading:    'Nährstoff-Trend — letzte 12 Wochen (% der Wochenreferenz)',
@@ -483,6 +488,11 @@ sugg_animal_label:            'Also recommended (animal)',
     food_db_portion_label:      'Portion',
     food_db_no_match:           'Keine Lebensmittel gefunden.',
     food_db_no_data:            'Noch keine Nährwertdaten für dieses Lebensmittel.',
+    food_db_partial:            'Die Nährwertdaten sind unvollständig; eine verlässliche Portionsschätzung fehlt.',
+    food_db_source_unknown:     'Die Einzelquelle dieser bisherigen Werte ist nicht dokumentiert.',
+    food_db_source_label:       'Quelle',
+    backup_note:                'Deine Einträge bleiben in diesem Browser. Exportiere gelegentlich eine Sicherung.',
+    nutrient_unknown:           'Keine Daten',
     portions_none_custom:       'Keine eigenen Portionen. Oben suchen, um eine Portion festzulegen.',
     portions_no_match:          'Keine Lebensmittel gefunden.',
     settings_foodfacts_heading:         'Lebensmittel-Fakten',
@@ -667,7 +677,7 @@ sugg_animal_label:            'Also recommended (animal)',
     tooltip_no_data:            'Keine Daten',
     chart_unique:               'Einzigartige Pflanzen',
     nutrition_per_food_heading: 'Diese Woche — pro Lebensmittel',
-    nutrition_per_food_note:    'pro typische Portion · statische Daten + Open Food Facts',
+    nutrition_per_food_note:    'Schätzwerte pro typischer Portion · fehlende Werte als —',
     season_badge:                '🌱 In Saison',
     covers_1_gap:               'deckt 1 Lücke',
     covers_n_gaps:              'deckt {n} Lücken',
@@ -731,6 +741,7 @@ const FOOD_NAMES_REVERSE = {
   ]),
 };
 const FOOD_ALIASES = { en: {}, de: { 'hänchenleber': 'Chicken Liver' } };
+const FOOD_BY_NAME = new Map(FOOD_CATALOG.map(food => [food.name.toLowerCase(), food]));
 for (const food of FOOD_CATALOG) {
   for (const [lang, words] of Object.entries(food.aliases ?? {})) {
     for (const word of words) FOOD_ALIASES[lang][word.toLowerCase()] = food.name;
@@ -751,6 +762,12 @@ function canonicalFood(name) {
   return FOOD_NAMES_REVERSE[lang]?.[lower] ?? FOOD_ALIASES[lang]?.[lower]
     ?? FOOD_NAMES_REVERSE.de[lower] ?? FOOD_ALIASES.de[lower]
     ?? FOOD_ALIASES.en[lower] ?? trimmed;
+}
+
+// Varieties and preparations can have separate nutrition, but count as one plant.
+function plantIdentity(name) {
+  const canonical = canonicalFood(name).toLowerCase();
+  return FOOD_BY_NAME.get(canonical)?.plantId ?? canonical;
 }
 
 const LANG_KEY = 'veggie-lang-v1';

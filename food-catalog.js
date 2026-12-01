@@ -61,7 +61,8 @@ const FOOD_CATALOG = [
       "zinc": 0.5,
       "b4": 17,
       "b7": 0.5
-    }
+    },
+    "plantId": "asparagus"
   },
   {
     "name": "Aubergine",
@@ -412,7 +413,8 @@ const FOOD_CATALOG = [
       "zinc": 0.2,
       "b4": 6.9,
       "b7": 0.4
-    }
+    },
+    "plantId": "white cabbage"
   },
   {
     "name": "Carrot",
@@ -783,7 +785,8 @@ const FOOD_CATALOG = [
       "zinc": 0.2,
       "b4": 6.4,
       "b7": 0.4
-    }
+    },
+    "plantId": "fennel"
   },
   {
     "name": "Garlic",
@@ -837,7 +840,8 @@ const FOOD_CATALOG = [
       "zinc": 0.3,
       "b4": 4.3,
       "b7": 0.3
-    }
+    },
+    "plantId": "ginger"
   },
   {
     "name": "Green Beans",
@@ -1191,7 +1195,8 @@ const FOOD_CATALOG = [
       "zinc": 0.2,
       "b4": 6.5,
       "b7": 0.2
-    }
+    },
+    "plantId": "onion"
   },
   {
     "name": "Oyster Mushroom",
@@ -1422,7 +1427,8 @@ const FOOD_CATALOG = [
       "zinc": 0.3,
       "b4": 6.4,
       "b7": 0.3
-    }
+    },
+    "plantId": "pumpkin"
   },
   {
     "name": "Radicchio",
@@ -1537,7 +1543,8 @@ const FOOD_CATALOG = [
       "zinc": 0.2,
       "b4": 6.5,
       "b7": 0.2
-    }
+    },
+    "plantId": "onion"
   },
   {
     "name": "Rocket",
@@ -2103,7 +2110,8 @@ const FOOD_CATALOG = [
       "zinc": 0.2,
       "b4": 6.9,
       "b7": 0.4
-    }
+    },
+    "plantId": "white cabbage"
   },
   {
     "name": "Yam",
@@ -3540,7 +3548,8 @@ const FOOD_CATALOG = [
       "zinc": 7.8,
       "b4": 40,
       "b7": 1.5
-    }
+    },
+    "plantId": "pumpkin"
   },
   {
     "name": "Sesame Seeds",
@@ -4056,7 +4065,8 @@ const FOOD_CATALOG = [
       "zinc": 1.3,
       "b4": 20,
       "b7": 1.5
-    }
+    },
+    "plantId": "lentils"
   },
   {
     "name": "Red Lentils",
@@ -4088,7 +4098,8 @@ const FOOD_CATALOG = [
       "zinc": 1.3,
       "b4": 20,
       "b7": 1.5
-    }
+    },
+    "plantId": "lentils"
   },
   {
     "name": "Green Lentils",
@@ -4120,7 +4131,8 @@ const FOOD_CATALOG = [
       "zinc": 1.3,
       "b4": 20,
       "b7": 1.5
-    }
+    },
+    "plantId": "lentils"
   },
   {
     "name": "Black Beans",
@@ -4384,7 +4396,8 @@ const FOOD_CATALOG = [
       "zinc": 1.2,
       "b4": 28,
       "b7": 1
-    }
+    },
+    "plantId": "soybeans"
   },
   {
     "name": "Tofu",
@@ -4411,7 +4424,8 @@ const FOOD_CATALOG = [
       "zinc": 0.8,
       "b4": 27,
       "b7": 1.5
-    }
+    },
+    "plantId": "soybeans"
   },
   {
     "name": "Tempeh",
@@ -4438,7 +4452,8 @@ const FOOD_CATALOG = [
       "zinc": 1.1,
       "b4": 15,
       "b7": 0.8
-    }
+    },
+    "plantId": "soybeans"
   },
   {
     "name": "Raisins",
@@ -4884,7 +4899,8 @@ const FOOD_CATALOG = [
       "zinc": 0.5,
       "b4": 1.6,
       "b7": 0.4
-    }
+    },
+    "plantId": "coriander"
   },
   {
     "name": "Mint",
@@ -5245,7 +5261,8 @@ const FOOD_CATALOG = [
       "zinc": 0.5,
       "b4": 17,
       "b7": 0.5
-    }
+    },
+    "plantId": "asparagus"
   },
   {
     "name": "Olives",
@@ -6025,7 +6042,8 @@ const FOOD_CATALOG = [
       "zinc": 3.7,
       "b4": 5,
       "b7": 0.5
-    }
+    },
+    "plantId": "fennel"
   },
   {
     "name": "Star Anise",
@@ -6143,7 +6161,8 @@ const FOOD_CATALOG = [
       "zinc": 4.7,
       "b4": 5,
       "b7": 0.5
-    }
+    },
+    "plantId": "coriander"
   },
   {
     "name": "Cayenne Pepper",
@@ -6211,7 +6230,8 @@ const FOOD_CATALOG = [
       "zinc": 0.01,
       "b4": 1,
       "b7": 0.2
-    }
+    },
+    "plantId": "tea"
   },
   {
     "name": "Black Tea",
@@ -6232,7 +6252,8 @@ const FOOD_CATALOG = [
       "zinc": 0.02,
       "b4": 1,
       "b7": 0.2
-    }
+    },
+    "plantId": "tea"
   },
   {
     "name": "White Tea",
@@ -6253,7 +6274,8 @@ const FOOD_CATALOG = [
       "zinc": 0.01,
       "b4": 1,
       "b7": 0.2
-    }
+    },
+    "plantId": "tea"
   },
   {
     "name": "Matcha",
@@ -6279,7 +6301,8 @@ const FOOD_CATALOG = [
       "zinc": 6.3,
       "b4": 1,
       "b7": 0.5
-    }
+    },
+    "plantId": "tea"
   },
   {
     "name": "Chamomile",
@@ -6354,7 +6377,8 @@ const FOOD_CATALOG = [
       "potassium": 10,
       "b4": 0.5,
       "b7": 0.1
-    }
+    },
+    "plantId": "ginger"
   },
   {
     "name": "Kimchi",
@@ -6400,7 +6424,8 @@ const FOOD_CATALOG = [
       "zinc": 0.16,
       "b4": 6.4,
       "b7": 0.4
-    }
+    },
+    "plantId": "white cabbage"
   },
   {
     "name": "Miso",
@@ -6469,7 +6494,8 @@ const FOOD_CATALOG = [
       "zinc": 3.34,
       "b4": 11,
       "b7": 1.5
-    }
+    },
+    "plantId": "cacao"
   },
   {
     "name": "Cacao Nibs",
@@ -6492,7 +6518,8 @@ const FOOD_CATALOG = [
       "zinc": 6.5,
       "b4": 12,
       "b7": 2
-    }
+    },
+    "plantId": "cacao"
   },
   {
     "name": "Psyllium Husk",
