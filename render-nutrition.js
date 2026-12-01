@@ -1148,7 +1148,7 @@ function renderFoodDatabase() {
         detailHtml = `<div class="food-db-detail">
           <p class="food-db-portion-note">${t('food_db_portion_label')}: <strong>${portionG} ${portionUnit(food)}</strong> · ${t('food_db_portion_assumed')}</p>
           <div class="food-db-nut-list">${rows}</div>
-          ${missing ? `<p class="food-db-portion-note">${t('food_db_missing_count', { n: missing })}</p>` : ''}
+          ${missing ? `<p class="food-db-portion-note">${missing === 1 ? t('food_db_missing_one') : t('food_db_missing_count', { n: missing })}</p>` : ''}
           <p class="food-db-portion-note">${t('food_db_source_label')}: ${nutritionSourceMarkup(food)}</p>
         </div>`;
       }
