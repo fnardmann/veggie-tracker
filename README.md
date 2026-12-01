@@ -28,6 +28,10 @@ Research from the [American Gut Project](https://pubmed.ncbi.nlm.nih.gov/2979580
 
 **What counts as a plant?** Vegetables, fruits, legumes, nuts, seeds, whole grains, herbs, and spices. Each unique plant counts once per week regardless of how many times you eat it.
 
+## Adding a plant
+
+Add one record to `food-catalog.js` with its stable English `name`, German `de` label, optional `aliases`, and per-100 g `nutrition` values (including a typical portion `g`). The app derives its autocomplete, translated names, and static nutrition lookups from that record. Do not change existing English names: saved entries use them as identifiers.
+
 ## Running locally
 
 No build step needed — it's plain HTML, CSS, and JS.
@@ -47,7 +51,7 @@ Then open `http://localhost:3000`.
 - [Chart.js](https://www.chartjs.org/) for charts
 - [html2canvas](https://html2canvas.hertzen.com/) for gallery card export
 - Service Worker for offline support
-- Nutrition data from static JSON + Open Food Facts
+- Nutrition data from the single `food-catalog.js` file + Open Food Facts
 
 ## License
 

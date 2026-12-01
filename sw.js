@@ -1,12 +1,12 @@
 'use strict';
 
-const CACHE = 'veggie-tracker-v142';
+const CACHE = 'veggie-tracker-v143';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
+  './food-catalog.js',
   './i18n.js',
-  './nutrition-data.json',
   './nutrition.js',
   './data.js',
   './render-gallery.js',

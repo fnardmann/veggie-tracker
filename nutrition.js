@@ -1,21 +1,9 @@
 'use strict';
 
-let NUTRITION_DATA = {};
-
-async function loadNutritionData() {
-  try {
-    console.log('loadNutritionData: fetching nutrition-data.json');
-    const r = await fetch('./nutrition-data.json?' + Date.now(), { cache: 'no-store' });
-    console.log('loadNutritionData: status', r.status, r.statusText);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const json = await r.json();
-    console.log('loadNutritionData: loaded', Object.keys(json).length, 'entries');
-    NUTRITION_DATA = json;
-  } catch (e) {
-    console.error('loadNutritionData failed:', e);
-    NUTRITION_DATA = {};
-  }
-}
+// The catalogue supplies the same per-100 g records used by search and display.
+const NUTRITION_DATA = Object.fromEntries(FOOD_CATALOG.flatMap(food =>
+  [food.name.toLowerCase(), ...(food.nutritionKeys ?? [])].map(key => [key, food.nutrition])
+));
 
 const NUTRITION_CACHE_KEY = 'veggie-nutrition-v3';
 const NUTRITION_CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // 30 days
@@ -121,7 +109,7 @@ function rescaleNutrition(nutrition, newG) {
 
 function lookupStatic(food) {
   const entry = NUTRITION_DATA[food.toLowerCase()];
-  if (!entry) return null;
+  if (!entry?.g) return null;
   return scaleToPortionSize({ ...entry, fetched: Date.now() }, entry.g);
 }
 

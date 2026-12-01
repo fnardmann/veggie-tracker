@@ -2,75 +2,7 @@
 
 // Storage, settings, entries, animal counts and portions live in data.js.
 
-const FOODS = [
-  // Vegetables
-  'Artichoke', 'Asparagus', 'Aubergine', 'Avocado',
-  'Bamboo Shoots', 'Bean Sprouts', 'Beetroot', 'Bell Pepper', 'Bitter Melon',
-  'Broccoli', 'Brussels Sprouts', 'Butternut Squash', 'Cabbage',
-  'Carrot', 'Cauliflower', 'Celeriac', 'Celery',
-  'Chicory', 'Chilli', 'Chives', 'Courgette', 'Cucumber',
-  'Edamame', 'Endive', 'Fennel', 'Garlic', 'Ginger',
-  'Green Beans', 'Jalapeño', 'Kale', 'Kohlrabi', 'Leek',
-  'Lettuce', 'Lotus Root', 'Mangetout', 'Mushroom', 'Okra',
-  'Onion', 'Oyster Mushroom', 'Pak Choi', 'Parsnip', 'Peas',
-  'Portobello', 'Potato', 'Pumpkin', 'Radicchio', 'Radish',
-  'Red Cabbage', 'Red Onion', 'Rocket', 'Romanesco', 'Savoy Cabbage',
-  'Shallot', 'Shiitake', 'Spinach', 'Spring Onion', 'Squash',
-  'Swede', 'Sweet Corn', 'Sweet Potato', 'Swiss Chard', 'Taro',
-  'Tenderstem Broccoli', 'Tomato', 'Turnip', 'Watercress',
-  'White Cabbage', 'Yam',
-  // Fruits
-  'Apple', 'Apricot', 'Banana', 'Blackberry', 'Blackcurrant',
-  'Blueberry', 'Cherry', 'Clementine', 'Cranberry', 'Date',
-  'Dragon Fruit', 'Elderberry', 'Fig', 'Gooseberry', 'Grape',
-  'Grapefruit', 'Guava', 'Jackfruit', 'Kiwi', 'Lemon',
-  'Lime', 'Lychee', 'Mango', 'Melon', 'Nectarine',
-  'Orange', 'Papaya', 'Passion Fruit', 'Peach', 'Pear',
-  'Pineapple', 'Plum', 'Pomegranate', 'Raspberry', 'Redcurrant',
-  'Satsuma', 'Strawberry', 'Tangerine', 'Watermelon',
-  // Seeds
-  'Chia Seeds', 'Flaxseeds', 'Hemp Seeds', 'Pumpkin Seeds',
-  'Sesame Seeds', 'Sunflower Seeds', 'Poppy Seeds',
-  // Nuts
-  'Almonds', 'Brazil Nuts', 'Cashews', 'Hazelnuts', 'Macadamia Nuts',
-  'Peanuts', 'Pecans', 'Pine Nuts', 'Pistachios', 'Walnuts',
-  // Legumes
-  'Chickpeas', 'Lentils', 'Red Lentils', 'Green Lentils',
-  'Black Beans', 'Kidney Beans', 'Butter Beans', 'Cannellini Beans',
-  'Pinto Beans', 'Mung Beans', 'Broad Beans', 'Soybeans',
-  'Tofu', 'Tempeh',
-  // Dried fruits
-  'Raisins', 'Sultanas', 'Dried Apricots', 'Prunes',
-  'Dried Cranberries', 'Dried Figs', 'Dried Mango', 'Goji Berries',
-  // More fruits
-  'Coconut', 'Mulberry', 'Persimmon', 'Plantain', 'Quince',
-  // Fresh herbs
-  'Parsley', 'Coriander', 'Mint', 'Basil', 'Dill',
-  'Oregano', 'Thyme', 'Rosemary',
-  // Sea vegetables
-  'Nori', 'Wakame', 'Kelp', 'Spirulina',
-  // Other veg
-  'Cavolo Nero', 'Purple Sprouting Broccoli', 'Green Asparagus',
-  'Olives',
-  // Grains
-  'Oats', 'Quinoa', 'Brown Rice', 'Barley', 'Rye', 'Buckwheat',
-  'Millet', 'Spelt', 'Amaranth', 'Teff', 'Sorghum', 'Farro',
-  'Wild Rice', 'Bulgur', 'Freekeh', 'Kamut', 'Einkorn',
-  // Spices (each counts as a separate plant)
-  'Turmeric', 'Cumin', 'Cardamom', 'Cinnamon', 'Cloves', 'Black Pepper',
-  'Paprika Powder', 'Fenugreek', 'Mustard Seeds', 'Caraway Seeds',
-  'Fennel Seeds', 'Star Anise', 'Nutmeg', 'Allspice', 'Chili Powder',
-  'Coriander Seeds', 'Cayenne Pepper',
-  // Hot drinks
-  'Coffee', 'Green Tea', 'Black Tea', 'White Tea', 'Matcha',
-  'Chamomile', 'Rooibos', 'Peppermint Tea', 'Ginger Tea',
-  // Fermented plant foods
-  'Kimchi', 'Sauerkraut', 'Miso', 'Kombucha',
-  // Cacao
-  'Dark Chocolate', 'Cacao Nibs',
-  // Other
-  'Psyllium Husk',
-].sort();
+const FOODS = FOOD_CATALOG.map(food => food.name).sort();
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -1134,8 +1066,7 @@ function launchConfetti(type) {
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 
-async function init() {
-  await loadNutritionData();
+function init() {
   applyStaticTranslations();
 
   // Populate datalist for autocomplete (rebuilt on language change)
