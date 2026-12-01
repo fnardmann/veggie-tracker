@@ -7,14 +7,14 @@ const FOODS = [
   'Artichoke', 'Asparagus', 'Aubergine', 'Avocado',
   'Bamboo Shoots', 'Bean Sprouts', 'Beetroot', 'Bell Pepper', 'Bitter Melon',
   'Broccoli', 'Brussels Sprouts', 'Butternut Squash', 'Cabbage',
-  'Cabbage Salad (Vinegar Dressing)', 'Carrot', 'Cauliflower', 'Celeriac', 'Celery',
-  'Chicory', 'Chilli', 'Chives', 'Cooked Red Cabbage', 'Courgette', 'Cucumber',
+  'Carrot', 'Cauliflower', 'Celeriac', 'Celery',
+  'Chicory', 'Chilli', 'Chives', 'Courgette', 'Cucumber',
   'Edamame', 'Endive', 'Fennel', 'Garlic', 'Ginger',
   'Green Beans', 'Jalapeño', 'Kale', 'Kohlrabi', 'Leek',
   'Lettuce', 'Lotus Root', 'Mangetout', 'Mushroom', 'Okra',
   'Onion', 'Oyster Mushroom', 'Pak Choi', 'Parsnip', 'Peas',
   'Portobello', 'Potato', 'Pumpkin', 'Radicchio', 'Radish',
-  'Red Cabbage', 'Red Cabbage Salad (Vinegar Dressing)', 'Red Onion', 'Rocket', 'Romanesco', 'Savoy Cabbage',
+  'Red Cabbage', 'Red Onion', 'Rocket', 'Romanesco', 'Savoy Cabbage',
   'Shallot', 'Shiitake', 'Spinach', 'Spring Onion', 'Squash',
   'Swede', 'Sweet Corn', 'Sweet Potato', 'Swiss Chard', 'Taro',
   'Tenderstem Broccoli', 'Tomato', 'Turnip', 'Watercress',
@@ -116,16 +116,8 @@ function fmtWeekRange(weekStart) {
 
 // ── Analytics ─────────────────────────────────────────────────────────────────
 
-// Different preparations of the same cabbage still count as one plant.
-function plantKey(food) {
-  const key = food.toLowerCase();
-  if (['red cabbage', 'cooked red cabbage', 'red cabbage salad (vinegar dressing)'].includes(key)) return 'red cabbage';
-  if (['cabbage', 'white cabbage', 'cabbage salad (vinegar dressing)', 'sauerkraut'].includes(key)) return 'white cabbage';
-  return key;
-}
-
 function uniqueVeggies(entries) {
-  return [...new Set(entries.map(e => plantKey(e.vegetable)))];
+  return [...new Set(entries.map(e => e.vegetable.toLowerCase()))];
 }
 
 function entriesInRange(entries, from, to) {
@@ -395,7 +387,7 @@ function dailyStreak() {
   const dateMap = new Map();
   for (const e of entries) {
     if (!dateMap.has(e.date)) dateMap.set(e.date, new Set());
-    dateMap.get(e.date).add(plantKey(e.vegetable));
+    dateMap.get(e.date).add(e.vegetable.toLowerCase());
   }
   const min = getDailyGoal();
   const today = todayStr();
@@ -429,7 +421,7 @@ function veggieStreaks() {
   const { entries } = getData();
   const map = new Map();
   for (const e of entries) {
-    const key = plantKey(e.vegetable);
+    const key = e.vegetable.toLowerCase();
     if (!map.has(key)) map.set(key, { name: e.vegetable, dates: new Set() });
     map.get(key).dates.add(e.date);
   }
@@ -573,7 +565,7 @@ function renderWeeklyProgress() {
   });
 
   const uniqueNames = [...new Map(
-    entries.map(e => [plantKey(e.vegetable), e.vegetable])
+    entries.map(e => [e.vegetable.toLowerCase(), e.vegetable])
   ).values()].sort((a, b) => tFood(a).localeCompare(tFood(b), getLang()));
 
   document.getElementById('weeklyVeggies').innerHTML =
@@ -618,13 +610,13 @@ function renderToday() {
 function renderQuickAdd() {
   const { entries } = getData();
   const today = todayStr();
-  const todayVeggies = new Set(entries.filter(e => e.date === today).map(e => plantKey(e.vegetable)));
+  const todayVeggies = new Set(entries.filter(e => e.date === today).map(e => e.vegetable.toLowerCase()));
 
   // Most recently eaten unique veggies not yet logged today
   const seen = new Set();
   const recent = [];
   for (const e of entries) {
-    const key = plantKey(e.vegetable);
+    const key = e.vegetable.toLowerCase();
     if (!seen.has(key) && !todayVeggies.has(key)) {
       seen.add(key);
       recent.push(e.vegetable);
@@ -820,7 +812,7 @@ function renderHeatmap() {
   const dateCounts = new Map();
   for (const e of entries) {
     if (!dateCounts.has(e.date)) dateCounts.set(e.date, new Set());
-    dateCounts.get(e.date).add(plantKey(e.vegetable));
+    dateCounts.get(e.date).add(e.vegetable.toLowerCase());
   }
 
   const today = todayStr();

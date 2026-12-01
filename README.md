@@ -49,13 +49,6 @@ Then open `http://localhost:3000`.
 - Service Worker for offline support
 - Nutrition data from static JSON + Open Food Facts
 
-The prepared cabbage entries use per-100 g values from the German Federal Food Key (BLS 4.0):
-[cooked red cabbage (G341132)](https://blsdb.de/food?foodId=42662),
-[white cabbage salad with vinegar dressing (X238310)](https://blsdb.de/food?foodId=43293),
-and [red cabbage salad with vinegar dressing (X2A1130)](https://blsdb.de/food?foodId=42931).
-Recipe values are averages; oil, sugar, and other additions change the actual nutrients.
-Unreported nutrients such as choline and selenium are left unknown instead of being assigned zero.
-
 ## License
 
 MIT
