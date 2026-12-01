@@ -19,10 +19,8 @@ describe('nutrition catalogue', () => {
     for (const { name, de, data } of result) {
       expect(de, name).toBeTruthy();
       expect(data, name).toBeDefined();
-      if (name !== 'Clementine') {
-        expect(data.g, name).toBeGreaterThan(0);
-        expect(data.fibre, name).toBeGreaterThanOrEqual(0);
-      }
+      expect(data.g, name).toBeGreaterThan(0);
+      if (data.fibre != null) expect(data.fibre, name).toBeGreaterThanOrEqual(0);
     }
   });
 
@@ -37,6 +35,19 @@ describe('nutrition catalogue', () => {
     expect(values[1]._per100g).toEqual(values[2]._per100g);
     expect(values[3]._per100g).toEqual(values[4]._per100g);
     expect(runInContext('Object.keys(NUTRITION_DATA).length === FOOD_CATALOG.length + FOOD_CATALOG.reduce((n, f) => n + (f.nutritionKeys?.length ?? 0), 0)', context)).toBe(true);
-    expect(runInContext("lookupStatic('Clementine')", context)).toBeNull();
+    expect(runInContext("lookupStatic('Clementine').g", context)).toBe(80);
+  });
+
+  it('identifies USDA records and leaves unreported values unknown', () => {
+    const context = loadFoodData();
+    const red = runInContext("FOOD_CATALOG.find(f => f.name === 'Red Cabbage')", context);
+    expect(red.nutritionSource.fdcId).toBe(169977);
+    expect(red.nutritionSource.description).toBe('Cabbage, red, raw');
+    expect(red.nutrition.b9).toBe(18);
+    expect(red.nutrition.b4).toBe(17.1);
+    expect(red.nutrition.b7).toBeUndefined();
+    expect(runInContext("lookupStatic('Red Cabbage').b7", context)).toBeNull();
+    expect(runInContext("FOOD_CATALOG.filter(f => f.nutritionSource?.fdcId).length", context)).toBe(171);
+    expect(runInContext("FOOD_CATALOG.find(f => f.name === 'Satsuma').nutritionSource", context)).toBeUndefined();
   });
 });

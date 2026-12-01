@@ -30,7 +30,15 @@ Research from the [American Gut Project](https://pubmed.ncbi.nlm.nih.gov/2979580
 
 ## Adding a plant
 
-Add one record to `food-catalog.js` with its stable English `name`, German `de` label, optional `aliases` and `plantId`, and per-100 g `nutrition` values (including a typical portion `g`). For new foods include `nutritionSource` with the exact source URL or dataset identifier; older records without a documented source are marked accordingly in the app. The app derives its autocomplete, translated names, and static nutrition lookups from that record. Do not change existing English names: saved entries use them as identifiers.
+Add one record to `food-catalog.js` with its stable English `name`, German `de` label, optional `aliases` and `plantId`, and per-100 g `nutrition` values (including an assumed portion `g`). Document the exact food, preparation and record in `nutritionSource` before marking values as sourced. The app derives its autocomplete, translated names, and static nutrition lookups from that record. Do not change existing English names: saved entries use them as identifiers.
+
+## Nutrition data and provenance
+
+171 of 217 catalogue entries have been matched to a named food in USDA FoodData Central's **SR Legacy, April 2018** download. Their per-100 g nutrient values come from the corresponding `food_nutrient.csv` record, using the nutrient IDs for the tracked nutrients (fiber 1079, vitamin A RAE 1106, choline 1180, folate 1177, vitamin C 1162, vitamin K1 1185, etc.). Each entry contains an FDC ID and the exact source description. The Nutrition tab links to the original USDA API record. The original source is available from [USDA FoodData Central downloads](https://fdc.nal.usda.gov/download-datasets/). Missing fields in a USDA record are left unknown; they are not zero. Values previously approximated without a matching USDA field, such as biotin in many entries, are removed from those sourced entries.
+
+The other 46 entries retain their older values, clearly labelled **unverified** because an individual source or unambiguous preparation has not been established. Animal suggestions in `render-nutrition.js` also retain legacy estimates and are not part of this source audit. All catalogue portion sizes are app assumptions, not USDA standard serving sizes; users can change them in Settings. Food composition varies with variety, processing and preparation. An Open Food Facts lookup for an unknown custom food is product-specific and may not represent the food entered.
+
+To recheck the catalogue against the original download, run `python scripts/verify-nutrition.py FoodData_Central_sr_legacy_food_csv_2018-04.zip`. This compares every sourced nutrient value and description, including missing fields, with the CSV. The ZIP is downloaded separately and is not committed to the repository.
 
 ## Running locally
 

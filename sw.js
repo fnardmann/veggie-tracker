@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'veggie-tracker-v145';
+const CACHE = 'veggie-tracker-v146';
 const ASSETS = [
   './',
   './index.html',

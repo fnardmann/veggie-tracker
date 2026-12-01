@@ -88,7 +88,7 @@ function scoreProduct(nutriments) {
 
 function scaleToPortionSize(data100g, portionG) {
   const factor = portionG / 100;
-  const result = { g: portionG, fetched: data100g.fetched ?? Date.now(), source: data100g.source ?? 'static', _per100g: {} };
+  const result = { g: portionG, fetched: data100g.fetched ?? Date.now(), source: data100g.source ?? 'static', sourceUrl: data100g.sourceUrl, _per100g: {} };
   for (const { key } of NUTRIENT_DEFS) {
     const val = data100g[key] != null ? data100g[key] : null;
     result._per100g[key] = val;
@@ -115,7 +115,7 @@ function lookupStatic(food) {
 
 async function fetchNutritionFromAPI(food) {
   const query = encodeURIComponent(food);
-  const fields = 'product_name,nutriments';
+  const fields = 'code,product_name,nutriments';
   const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${query}&action=process&json=1&page_size=20&fields=${fields}`;
 
   const controller = new AbortController();
@@ -136,7 +136,10 @@ async function fetchNutritionFromAPI(food) {
     if (!best) return null;
 
     const n = best.p.nutriments;
-    const raw = { source: best.p.product_name, fetched: Date.now() };
+    const raw = { source: best.p.product_name || food, fetched: Date.now() };
+    if (/^\d{8,14}$/.test(best.p.code ?? '')) {
+      raw.sourceUrl = `https://world.openfoodfacts.org/product/${best.p.code}`;
+    }
     for (const [offKey, ourKey] of Object.entries(OFF_KEY_MAP)) {
       const val = n[offKey];
       raw[ourKey] = (val != null && val !== '') ? +val : null;

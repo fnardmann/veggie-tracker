@@ -16,6 +16,19 @@ function portionUnit(food) {
   return NUTRITION_DATA[food.toLowerCase()]?.unit ?? 'g';
 }
 
+function nutritionSourceMarkup(food, nutrition) {
+  const record = FOOD_BY_NAME.get(canonicalFood(food).toLowerCase());
+  const source = record?.nutritionSource;
+  if (source?.fdcId && Number.isInteger(source.fdcId)) {
+    const url = `https://api.nal.usda.gov/fdc/v1/food/${source.fdcId}?api_key=DEMO_KEY`;
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(source.dataset)} · FDC ${source.fdcId} · ${esc(source.description)}</a>`;
+  }
+  if (nutrition?.sourceUrl?.startsWith('https://world.openfoodfacts.org/product/')) {
+    return `<a href="${esc(nutrition.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('food_db_off_source'))}: ${esc(nutrition.source)}</a>`;
+  }
+  return esc(t('food_db_source_unknown'));
+}
+
 function getDietMode() { return _dietMode; }
 
 function isAnimalFoodExcludedByDiet(name) {
@@ -272,6 +285,7 @@ _suggExpanded = false;
       <td class="n-veggie">
         ${esc(tFood(vegetable))}${timesLabel}
         ${portionHtml}
+        <small class="nutrition-source-hint">${nutritionSourceMarkup(vegetable, n)}</small>
       </td>${cells}</tr>`;
   }).join('');
 
@@ -1130,11 +1144,12 @@ function renderFoodDatabase() {
             ${pctStr}
           </div>`;
         }).join('');
-        const source = FOOD_BY_NAME.get(food)?.nutritionSource;
+        const missing = NUTRIENT_DEFS.filter(({ key }) => data[key] == null).length;
         detailHtml = `<div class="food-db-detail">
-          <p class="food-db-portion-note">${t('food_db_portion_label')}: <strong>${portionG} ${portionUnit(food)}</strong></p>
+          <p class="food-db-portion-note">${t('food_db_portion_label')}: <strong>${portionG} ${portionUnit(food)}</strong> · ${t('food_db_portion_assumed')}</p>
           <div class="food-db-nut-list">${rows}</div>
-          <p class="food-db-portion-note">${source ? `${esc(t('food_db_source_label'))}: ${esc(source)}` : esc(t('food_db_source_unknown'))}</p>
+          ${missing ? `<p class="food-db-portion-note">${t('food_db_missing_count', { n: missing })}</p>` : ''}
+          <p class="food-db-portion-note">${t('food_db_source_label')}: ${nutritionSourceMarkup(food)}</p>
         </div>`;
       }
     }
@@ -1143,6 +1158,7 @@ function renderFoodDatabase() {
       <div class="food-db-row-main">
         <span class="food-db-name">${esc(displayName)}</span>
         <span class="food-db-portion">${data?.g ? `${portionG} ${portionUnit(food)}` : '—'}</span>
+        <span class="food-db-provenance">${t(FOOD_BY_NAME.get(food)?.nutritionSource?.fdcId ? 'food_db_verified_short' : 'food_db_unverified_short')}</span>
         <span class="food-db-chevron">${isOpen ? '▾' : '▸'}</span>
       </div>
       ${detailHtml}

@@ -1591,6 +1591,9 @@ main {
 .food-db-portion { font-size: .78rem; color: var(--c-text3); }
 .food-db-chevron { font-size: .9rem; color: var(--c-text3); width: 14px; text-align: center; }
 .food-db-detail { padding: 4px 14px 14px; border-top: 1px solid var(--c-pale); }
+.food-db-provenance { font-size: .68rem; color: var(--c-text2); white-space: nowrap; }
+.food-db-portion-note a, .nutrition-source-hint a { color: var(--c-main); text-decoration: underline; text-underline-offset: 2px; }
+.nutrition-source-hint { display: block; font-size: .67rem; font-weight: 400; line-height: 1.35; color: var(--c-text2); margin-top: 4px; max-width: 260px; }
 .food-db-portion-note { font-size: .78rem; color: var(--c-text3); margin: 8px 0 10px; }
 .food-db-nut-list {
   display: grid;
