@@ -47,7 +47,8 @@ describe('nutrition catalogue', () => {
     expect(red.nutrition.b4).toBe(17.1);
     expect(red.nutrition.b7).toBeUndefined();
     expect(runInContext("lookupStatic('Red Cabbage').b7", context)).toBeNull();
-    expect(runInContext("FOOD_CATALOG.filter(f => f.nutritionSource?.fdcId).length", context)).toBe(171);
-    expect(runInContext("FOOD_CATALOG.find(f => f.name === 'Satsuma').nutritionSource", context)).toBeUndefined();
+    expect(runInContext("FOOD_CATALOG.filter(f => f.nutritionSource).length", context)).toBe(217);
+    expect(runInContext("FOOD_CATALOG.find(f => f.name === 'Satsuma').nutritionSource.code", context)).toBe('14-326');
+    expect(runInContext("FOOD_CATALOG.find(f => f.name === 'Satsuma').nutrition.b4", context)).toBeUndefined();
   });
 });

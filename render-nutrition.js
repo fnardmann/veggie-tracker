@@ -21,7 +21,10 @@ function nutritionSourceMarkup(food, nutrition) {
   const source = record?.nutritionSource;
   if (source?.fdcId && Number.isInteger(source.fdcId)) {
     const url = `https://api.nal.usda.gov/fdc/v1/food/${source.fdcId}?api_key=DEMO_KEY`;
-    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(source.dataset)} · FDC ${source.fdcId} · ${esc(source.description)}</a>`;
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(source.dataset)} · FDC ${source.fdcId} · ${esc(source.description)}</a>${source.note ? ` · ${esc(source.note)}` : ''}`;
+  }
+  if (source?.url?.startsWith('https://')) {
+    return `<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.dataset)} · ${esc(source.code)} · ${esc(source.description)}</a>${source.note ? ` · ${esc(source.note)}` : ''}`;
   }
   if (nutrition?.sourceUrl?.startsWith('https://world.openfoodfacts.org/product/')) {
     return `<a href="${esc(nutrition.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('food_db_off_source'))}: ${esc(nutrition.source)}</a>`;
@@ -1158,7 +1161,7 @@ function renderFoodDatabase() {
       <div class="food-db-row-main">
         <span class="food-db-name">${esc(displayName)}</span>
         <span class="food-db-portion">${data?.g ? `${portionG} ${portionUnit(food)}` : '—'}</span>
-        <span class="food-db-provenance">${t(FOOD_BY_NAME.get(food)?.nutritionSource?.fdcId ? 'food_db_verified_short' : 'food_db_unverified_short')}</span>
+        <span class="food-db-provenance">${t(FOOD_BY_NAME.get(food)?.nutritionSource ? 'food_db_verified_short' : 'food_db_unverified_short')}</span>
         <span class="food-db-chevron">${isOpen ? '▾' : '▸'}</span>
       </div>
       ${detailHtml}

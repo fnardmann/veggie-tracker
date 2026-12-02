@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check every sourced catalogue value against USDA SR Legacy's April 2018 CSV ZIP.
+"""Check the catalogue and its USDA records against the original data.
 
-Usage: python scripts/verify-nutrition.py FoodData_Central_sr_legacy_food_csv_2018-04.zip
+Usage: python scripts/verify-nutrition.py SR_Legacy.zip [Foundation_Foods.zip]
 """
 
 import csv
@@ -24,7 +24,7 @@ NUTRIENT_IDS = {
 def main(path):
     text = (Path(__file__).resolve().parents[1] / 'food-catalog.js').read_text()
     catalog = json.loads(text.split('const FOOD_CATALOG = ', 1)[1].rsplit(';', 1)[0])
-    sourced = [f for f in catalog if f.get('nutritionSource')]
+    sourced = [f for f in catalog if f.get('nutritionSource', {}).get('dataset', '').startswith('USDA FoodData Central · SR Legacy')]
     source_ids = {str(f['nutritionSource']['fdcId']) for f in sourced}
     with zipfile.ZipFile(path) as archive:
         def rows(filename):
@@ -41,6 +41,13 @@ def main(path):
     for food in catalog:
         source = food.get('nutritionSource')
         if not source:
+            errors.append(f"{food['name']}: no documented source")
+            continue
+        if not any(k in food['nutrition'] for k in NUTRIENT_IDS):
+            errors.append(f"{food['name']}: no sourced nutrients")
+        if not source.get('description') or not (source.get('fdcId') or source.get('url')):
+            errors.append(f"{food['name']}: incomplete provenance")
+        if food not in sourced:
             continue
         fid = str(source['fdcId'])
         if source['description'] != descriptions.get(fid):
@@ -53,14 +60,33 @@ def main(path):
             ):
                 errors.append(f"{food['name']}: {key} {actual} != USDA {expected}")
 
-    print(f'{len(sourced)} USDA sourced entries; {len(catalog) - len(sourced)} legacy entries')
+    if len(sys.argv) > 2:
+        with zipfile.ZipFile(sys.argv[2]) as archive:
+            name = next(n for n in archive.namelist() if n.endswith('.json'))
+            foundation = {f['fdcId']: f for f in json.loads(archive.read(name))['FoundationFoods']}
+        for food in catalog:
+            source = food['nutritionSource']
+            if 'Foundation' not in source['dataset']:
+                continue
+            original = foundation.get(source['fdcId'])
+            if not original or original['description'] != source['description']:
+                errors.append(f"{food['name']}: Foundation record mismatch")
+                continue
+            amounts = {str(n['nutrient']['id']): n['amount'] for n in original['foodNutrients'] if n.get('amount') is not None}
+            for key, nutrient_id in NUTRIENT_IDS.items():
+                expected = amounts.get(nutrient_id)
+                actual = food['nutrition'].get(key)
+                if (expected is None) != (actual is None) or (expected is not None and abs(expected - actual) > 1e-8):
+                    errors.append(f"{food['name']}: {key} {actual} != Foundation {expected}")
+
+    print(f'{len(catalog)} entries with sources; {len(sourced)} USDA SR Legacy entries')
     if errors:
         print('\n'.join(errors[:30]), file=sys.stderr)
         raise SystemExit(f'{len(errors)} mismatches')
-    print('Every sourced nutrient value and source description matches the dataset.')
+    print('All provenance records are present; USDA nutrient values and descriptions match the dataset(s).')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
     main(sys.argv[1])
