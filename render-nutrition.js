@@ -288,7 +288,6 @@ _suggExpanded = false;
       <td class="n-veggie">
         ${esc(tFood(vegetable))}${timesLabel}
         ${portionHtml}
-        <small class="nutrition-source-hint">${nutritionSourceMarkup(vegetable, n)}</small>
       </td>${cells}</tr>`;
   }).join('');
 
