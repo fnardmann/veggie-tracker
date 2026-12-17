@@ -35,7 +35,8 @@ function getWeekStart(dateStr) {
   return addDays(dateStr, dow === 0 ? -6 : 1 - dow);
 }
 
-function dateLocale() { return getLang() === 'de' ? 'de-DE' : 'en-GB'; }
+const DATE_LOCALES = { en: 'en-GB', de: 'de-DE' };
+function dateLocale() { return DATE_LOCALES[getLang()] ?? getLang(); }
 
 function fmtDate(dateStr) {
   const [y, m, day] = dateStr.split('-').map(Number);
