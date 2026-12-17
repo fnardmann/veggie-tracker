@@ -32,6 +32,12 @@ Research from the [American Gut Project](https://pubmed.ncbi.nlm.nih.gov/2979580
 
 Add one record to `food-catalog.js` with its stable English `name`, German `de` label, optional `aliases` and `plantId`, and per-100 g `nutrition` values (including an assumed portion `g`). Document the exact food, preparation and record in `nutritionSource` before marking values as sourced. The app derives its autocomplete, translated names, and static nutrition lookups from that record. Do not change existing English names: saved entries use them as identifiers.
 
+## Adding a language
+
+Add the language code and UI messages to `TRANSLATIONS` in `i18n.js` (including `lang_name`). Add the same language code as a name property on each food in `food-catalog.js`, with optional search terms in `aliases[code]`. English `name` values remain the identifiers used by saved entries. Add translations for non-catalogue food names in `EXTRA_FOOD_NAMES`, and add a locale override to `DATE_LOCALES` in `app.js` if the language code is not the desired `Intl` locale. Plant spotlight facts can add the code to each entry of `FOOD_FACTS`; otherwise they fall back to English.
+
+Run `translationCoverage('fr')` in the browser console with the new language code to list missing UI messages and food labels. Missing text displays in English until translated. Run `npm run test:unit` to check food-name lookup, including a sample third language.
+
 ## Nutrition data and provenance
 
 All 217 catalogue entries now have a documented source. Of these, 192 use USDA FoodData Central's **SR Legacy, April 2018** download, two use USDA Foundation Foods, ten use the UK CoFID 2021 dataset, two use Australian AFCD Release 3, three use ANSES Ciqual 2025, and eight use individual food composition tables, papers or a product specification. USDA per-100 g values come from the corresponding food record using the nutrient IDs for the tracked nutrients (fiber 1079, vitamin A RAE 1106, choline 1180, folate 1177, vitamin C 1162, vitamin K1 1185, etc.). [USDA FoodData Central downloads](https://fdc.nal.usda.gov/download-datasets/), [CoFID](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid), [AFCD](https://www.foodstandards.gov.au/science-data/monitoring-nutrients/afcd) and [Ciqual](https://doi.org/10.57745/RDMHWY) provide the source files. Each entry has a record ID or code, the source food description and a link in the Nutrition tab.
