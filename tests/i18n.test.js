@@ -45,4 +45,35 @@ describe('food names', () => {
     expect(runInContext('FOODS.length === FOOD_CATALOG.length', context)).toBe(true);
     expect(runInContext('FOODS.every(name => FOOD_CATALOG.some(food => food.name === name))', context)).toBe(true);
   });
+
+  it('builds lookups for a third language without changing stored names', () => {
+    const storage = new Map();
+    // Load a fresh catalogue and inject a sample locale before i18n builds its indexes.
+    const third = createContext({ localStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+    } });
+    runInContext(readFileSync(new URL('../food-catalog.js', import.meta.url), 'utf8'), third);
+    runInContext(`FOOD_CATALOG.find(f => f.name === 'Apple').fr = 'Pomme';
+      FOOD_CATALOG.find(f => f.name === 'Apple').aliases.fr = ['pommes'];`, third);
+    const source = readFileSync(new URL('../i18n.js', import.meta.url), 'utf8')
+      .replace('const TRANSLATIONS = {', "const TRANSLATIONS = { fr: { lang_name: 'Français', title: 'Suivi des plantes' },");
+    runInContext(source, third);
+    storage.set('veggie-lang-v1', 'fr');
+    expect(runInContext("tFood('Apple')", third)).toBe('Pomme');
+    expect(runInContext("canonicalFood('pommes')", third)).toBe('Apple');
+    expect(runInContext("canonicalFood('Apfel')", third)).toBe('Apple');
+    expect(runInContext("tFood('Broccoli')", third)).toBe('Broccoli');
+    expect(runInContext("t('title')", third)).toBe('Suivi des plantes');
+    expect(runInContext("t('subtitle')", third)).toBe('Eat 30 different plants every week');
+    expect(runInContext("translationCoverage('fr').messages.includes('subtitle')", third)).toBe(true);
+    expect(runInContext("translationCoverage('fr').foods.includes('Broccoli')", third)).toBe(true);
+    expect(runInContext("translationCoverage('fr').foods.includes('Apple')", third)).toBe(false);
+    third.document = { addEventListener() {} };
+    runInContext(readFileSync(new URL('../app.js', import.meta.url), 'utf8'), third);
+    expect(runInContext('dateLocale()', third)).toBe('fr');
+    storage.set('veggie-lang-v1', 'unknown');
+    expect(runInContext('getLang()', third)).toBe('en');
+    expect(runInContext('dateLocale()', third)).toBe('en-GB');
+  });
 });
