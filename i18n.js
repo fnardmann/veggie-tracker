@@ -720,60 +720,71 @@ sugg_animal_label:            'Also recommended (animal)',
 
 // Plants are defined once in food-catalog.js. Other names here are for animal
 // suggestions and old, non-selectable group labels.
-const EXTRA_FOOD_NAMES_DE = {
-  "Beans": "Bohnen",
-  "Onion family": "Zwiebelgewächse",
-  "Eggs": "Eier",
-  "Chicken": "Hähnchen",
-  "Beef": "Rindfleisch",
-  "Tuna": "Thunfisch",
-  "Salmon": "Lachs",
-  "Sardines": "Sardinen",
-  "Mackerel": "Makrele",
-  "Chicken Liver": "Hähnchenleber",
-  "Oysters": "Austern",
-  "Full-fat Yogurt": "Vollfett-Joghurt",
-  "Cheddar": "Cheddar",
-  "Milk": "Milch",
-  "Feta": "Feta",
-  "Pork": "Schweinefleisch"
+const EXTRA_FOOD_NAMES = {
+  de: {
+    "Beans": "Bohnen",
+    "Onion family": "Zwiebelgewächse",
+    "Eggs": "Eier",
+    "Chicken": "Hähnchen",
+    "Beef": "Rindfleisch",
+    "Tuna": "Thunfisch",
+    "Salmon": "Lachs",
+    "Sardines": "Sardinen",
+    "Mackerel": "Makrele",
+    "Chicken Liver": "Hähnchenleber",
+    "Oysters": "Austern",
+    "Full-fat Yogurt": "Vollfett-Joghurt",
+    "Cheddar": "Cheddar",
+    "Milk": "Milch",
+    "Feta": "Feta",
+    "Pork": "Schweinefleisch"
+  },
 };
 
-const FOOD_NAMES = {
-  en: {},
-  de: { ...Object.fromEntries(FOOD_CATALOG.flatMap(food => [
-    [food.name, food.de], ...Object.entries(food.legacyLabels ?? {})
-  ])), ...EXTRA_FOOD_NAMES_DE },
-};
-const FOOD_NAMES_REVERSE = {
-  en: {},
-  de: Object.fromEntries([
-    ...FOOD_CATALOG.map(food => [food.de.toLowerCase(), food.name]),
-    ...Object.entries(EXTRA_FOOD_NAMES_DE).map(([en, de]) => [de.toLowerCase(), en]),
-  ]),
-};
-const FOOD_ALIASES = { en: {}, de: { 'hänchenleber': 'Chicken Liver' } };
+// Add a language to TRANSLATIONS and give each food a matching name property
+// (e.g. "fr": "Pomme"). English names remain the stable storage keys.
+const SUPPORTED_LANGUAGES = Object.keys(TRANSLATIONS);
+const FOOD_NAMES = Object.fromEntries(SUPPORTED_LANGUAGES.map(lang => [lang, {}]));
+const FOOD_NAMES_REVERSE = Object.fromEntries(SUPPORTED_LANGUAGES.map(lang => [lang, {}]));
+const FOOD_ALIASES = Object.fromEntries(SUPPORTED_LANGUAGES.map(lang => [lang, {}]));
+FOOD_ALIASES.de['hänchenleber'] = 'Chicken Liver';
 const FOOD_BY_NAME = new Map(FOOD_CATALOG.map(food => [food.name.toLowerCase(), food]));
-for (const food of FOOD_CATALOG) {
-  for (const [lang, words] of Object.entries(food.aliases ?? {})) {
-    for (const word of words) FOOD_ALIASES[lang][word.toLowerCase()] = food.name;
+for (const lang of SUPPORTED_LANGUAGES) {
+  for (const food of FOOD_CATALOG) {
+    const translated = food[lang] ?? food.name;
+    FOOD_NAMES[lang][food.name] = translated;
+    FOOD_NAMES_REVERSE[lang][translated.toLowerCase()] = food.name;
+    // Historical labels in the catalogue were written for German only.
+    if (lang === 'de') Object.assign(FOOD_NAMES[lang], food.legacyLabels ?? {});
+    for (const word of food.aliases?.[lang] ?? []) {
+      FOOD_ALIASES[lang][word.toLowerCase()] = food.name;
+    }
+  }
+  for (const [name, translated] of Object.entries(EXTRA_FOOD_NAMES[lang] ?? {})) {
+    FOOD_NAMES[lang][name] = translated;
+    FOOD_NAMES_REVERSE[lang][translated.toLowerCase()] = name;
   }
 }
 
 function tFood(name) {
-  if (getLang() === 'en') return name;
+  const lang = getLang();
+  if (lang === 'en') return name;
   const title = name.replace(/\b\w/g, c => c.toUpperCase());
-  const canonical = FOOD_ALIASES.en[name.toLowerCase()] ?? FOOD_ALIASES.de[name.toLowerCase()] ?? title;
-  return FOOD_NAMES.de[title] ?? FOOD_NAMES.de[canonical] ?? title;
+  const canonical = canonicalFood(name);
+  return FOOD_NAMES[lang]?.[title] ?? FOOD_NAMES[lang]?.[canonical] ?? title;
 }
 
 function canonicalFood(name) {
   const trimmed = name.trim();
   const lower = trimmed.toLowerCase();
   const lang = getLang();
-  return FOOD_NAMES_REVERSE[lang]?.[lower] ?? FOOD_ALIASES[lang]?.[lower]
-    ?? FOOD_NAMES_REVERSE.de[lower] ?? FOOD_ALIASES.de[lower]
-    ?? FOOD_ALIASES.en[lower] ?? trimmed;
+  // Accept the current language first, then historical German and English
+  // input so saved entries and old search terms keep resolving after a switch.
+  for (const candidate of new Set([lang, 'de', 'en'])) {
+    const canonical = FOOD_NAMES_REVERSE[candidate]?.[lower] ?? FOOD_ALIASES[candidate]?.[lower];
+    if (canonical) return canonical;
+  }
+  return trimmed;
 }
 
 // Varieties and preparations can have separate nutrition, but count as one plant.
@@ -785,11 +796,12 @@ function plantIdentity(name) {
 const LANG_KEY = 'veggie-lang-v1';
 
 function getLang() {
-  return localStorage.getItem(LANG_KEY) || 'en';
+  const lang = localStorage.getItem(LANG_KEY);
+  return SUPPORTED_LANGUAGES.includes(lang) ? lang : 'en';
 }
 
 function setLang(lang) {
-  localStorage.setItem(LANG_KEY, lang);
+  if (SUPPORTED_LANGUAGES.includes(lang)) localStorage.setItem(LANG_KEY, lang);
 }
 
 function t(key, vars) {
@@ -801,6 +813,16 @@ function t(key, vars) {
     }
   }
   return str;
+}
+
+// Inspect incomplete locales before release; missing messages fall back to
+// English, and missing food labels display their stable English storage name.
+function translationCoverage(lang) {
+  return {
+    messages: Object.keys(TRANSLATIONS.en).filter(key => TRANSLATIONS[lang]?.[key] == null),
+    foods: FOOD_CATALOG.filter(food => !(lang === 'en' ? food.name : food[lang]))
+      .map(food => food.name),
+  };
 }
 
 function applyStaticTranslations() {
