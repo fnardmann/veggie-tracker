@@ -13,7 +13,7 @@ function simpleHash(str) {
 // Source: https://openmoji.org  —  CC BY-SA 4.0
 const FOOD_EMOJI = {
   // Vegetables
-  'Aubergine': '1F346', 'Avocado': '1F951', 'Bamboo Shoots': '1F38B',
+  'Aubergine': '1F346', 'Avocado': '1F951', 'Bamboo Shoots': '1F331',
   'Bean Sprouts': '1F331', 'Bell Pepper': '1FAD1', 'Bok Choy': '1F96C',
   'Broccoli': '1F966', 'Brussels Sprouts': '1F966', 'Butternut Squash': '1F383',
   'Cabbage': '1F96C', 'Carrot': '1F955', 'Cauliflower': '1F966',
@@ -54,11 +54,11 @@ const FOOD_EMOJI = {
   'Dried Mango': '1F96D', 'Goji Berries': '1FAD0',
   // Seeds & nuts
   'Chia Seeds': '1F33E', 'Flaxseeds': '1F33E', 'Linseeds': '1F33E',
-  'Hemp Seeds': '1F33F', 'Pumpkin Seeds': '1F383', 'Sesame Seeds': '1F33E',
+  'Hemp Seeds': '1F33F', 'Pumpkin Seeds': '1F331', 'Sesame Seeds': '1F33E',
   'Sunflower Seeds': '1F33B', 'Poppy Seeds': '1F33A',
   'Almonds': '1F95C', 'Brazil Nuts': '1F330', 'Cashews': '1F95C',
   'Hazelnuts': '1F330', 'Macadamia Nuts': '1F95C', 'Peanuts': '1F95C',
-  'Pecans': '1F330', 'Pine Nuts': '1F332', 'Pistachios': '1F95C',
+  'Pecans': '1F330', 'Pine Nuts': '1F95C', 'Pistachios': '1F95C',
   'Walnuts': '1F330',
   // Legumes & soy
   'Chickpeas': '1FAD8', 'Lentils': '1FAD8', 'Red Lentils': '1FAD8',
@@ -69,10 +69,10 @@ const FOOD_EMOJI = {
   // Dried fruits
   'Date': '1F351', 'Dates': '1F351',
   // Grains
-  'Oats': '1F33E', 'Brown Rice': '1F33E', 'Quinoa': '1F33E', 'Barley': '1F33E',
+  'Oats': '1F33E', 'Brown Rice': '1F35A', 'Quinoa': '1F33E', 'Barley': '1F33E',
   'Rye': '1F33E', 'Buckwheat': '1F33E', 'Millet': '1F33E', 'Spelt': '1F33E',
   'Amaranth': '1F33E', 'Teff': '1F33E', 'Sorghum': '1F33E', 'Farro': '1F33E',
-  'Wild Rice': '1F33E', 'Bulgur': '1F33E', 'Freekeh': '1F33E', 'Kamut': '1F33E',
+  'Wild Rice': '1F35A', 'Bulgur': '1F33E', 'Freekeh': '1F33E', 'Kamut': '1F33E',
   'Einkorn': '1F33E',
   // Herbs
   'Parsley': '1F33F', 'Coriander': '1F33F', 'Mint': '1F33F',
@@ -92,8 +92,8 @@ const FOOD_EMOJI = {
   'Tempeh': '1FAD8',
   // Spices
   'Turmeric': '1F9C2', 'Cumin': '1F9C2', 'Cardamom': '1F9C2',
-  'Cinnamon': '1F9C2', 'Cloves': '1F9C2', 'Black Pepper': '1F9C2',
-  'Paprika Powder': '1F9C2', 'Fenugreek': '1F9C2', 'Mustard Seeds': '1F9C2',
+  'Cinnamon': '1F9C2', 'Cloves': '1F9C2', 'Black Pepper': '1F336',
+  'Paprika Powder': '1F336', 'Fenugreek': '1F9C2', 'Mustard Seeds': '1F9C2',
   'Caraway Seeds': '1F9C2', 'Fennel Seeds': '1F9C2', 'Star Anise': '1F9C2',
   'Nutmeg': '1F9C2', 'Allspice': '1F9C2', 'Chili Powder': '1F336',
   'Coriander Seeds': '1F9C2', 'Cayenne Pepper': '1F336',
@@ -102,11 +102,11 @@ const FOOD_EMOJI = {
   'White Tea': '1F375', 'Matcha': '1F375', 'Chamomile': '1F375',
   'Rooibos': '1F375', 'Peppermint Tea': '1F375', 'Ginger Tea': '1F375',
   // Fermented
-  'Kimchi': '1F96C', 'Sauerkraut': '1F96C', 'Miso': '1F35C', 'Kombucha': '1FAD9',
+  'Kimchi': '1F96C', 'Sauerkraut': '1F96C', 'Miso': '1F35C', 'Kombucha': '1F375',
   // Cacao
   'Dark Chocolate': '1F36B', 'Cacao Nibs': '1F36B',
   // Other
-  'Psyllium Husk': '1F33E',
+  'Psyllium Husk': '1F331',
 };
 
 // Deterministic color from food name, used for fallback circles
